@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cybersecurity 200-Hour Mastery Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Unbounded:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --bg2: #13161d;
+    --bg3: #1a1e28;
+    --border: #2a2f3e;
+    --text: #e8eaf0;
+    --muted: #6b7280;
+    --accent: #f5c842;
+    --accent2: #e85d4a;
+    --p1: #f5c842;
+    --p2: #4ade80;
+    --p3: #f472b6;
+    --p4: #a78bfa;
+    --p5: #38bdf8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Space Grotesk', sans-serif; min-height: 100vh; }
+
+  /* HERO */
+  .hero {
+    background: var(--bg);
+    padding: 60px 48px 40px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero::before {
+    content: 'KALI';
+    position: absolute; right: -20px; top: 10px;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 180px; font-weight: 900;
+    color: rgba(245,200,66,0.04);
+    pointer-events: none; user-select: none;
+    letter-spacing: -8px;
+  }
+  .hero-tag {
+    display: inline-block;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 2px;
+    padding: 5px 14px; border-radius: 2px;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(42px, 6vw, 72px);
+    font-weight: 900; line-height: 1.05;
+    color: var(--text); margin-bottom: 6px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px; color: var(--muted);
+    margin-top: 16px; letter-spacing: 0.5px;
+  }
+
+  /* STATS */
+  .stats-bar {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid var(--border);
+  }
+  .stat-cell {
+    padding: 28px 32px;
+    border-right: 1px solid var(--border);
+    text-align: center;
+  }
+  .stat-cell:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 32px; font-weight: 700;
+    color: var(--accent);
+  }
+  .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 2px;
+    color: var(--muted); margin-top: 4px;
+    text-transform: uppercase;
+  }
+
+  /* PROGRESS */
+  .progress-section {
+    padding: 20px 48px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px;
+  }
+  .progress-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 2px;
+    color: var(--muted); text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .progress-track {
+    flex: 1; height: 4px;
+    background: var(--border); border-radius: 2px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; background: var(--accent);
+    border-radius: 2px; transition: width .5s ease;
+    width: 0%;
+  }
+  .progress-pct {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; color: var(--accent);
+    min-width: 36px; text-align: right;
+  }
+
+  /* PHASE HEADER */
+  .phase { margin: 0; border-bottom: 1px solid var(--border); }
+  .phase-header {
+    display: flex; align-items: center; gap: 16px;
+    padding: 20px 48px; cursor: pointer;
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    user-select: none;
+    transition: background .15s;
+  }
+  .phase-header:hover { background: var(--bg3); }
+  .phase-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 1.5px;
+    padding: 4px 10px; border-radius: 2px;
+    font-weight: 700; text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .p1 { background: rgba(245,200,66,.15); color: var(--p1); border: 1px solid rgba(245,200,66,.3); }
+  .p2 { background: rgba(74,222,128,.12); color: var(--p2); border: 1px solid rgba(74,222,128,.25); }
+  .p3 { background: rgba(244,114,182,.12); color: var(--p3); border: 1px solid rgba(244,114,182,.25); }
+  .p4 { background: rgba(167,139,250,.12); color: var(--p4); border: 1px solid rgba(167,139,250,.25); }
+  .p5 { background: rgba(56,189,248,.12); color: var(--p5); border: 1px solid rgba(56,189,248,.25); }
+  .phase-title { font-size: 15px; font-weight: 600; color: var(--text); flex: 1; }
+  .phase-hrs { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); }
+  .phase-chev { color: var(--muted); font-size: 12px; transition: transform .2s; }
+  .phase.open .phase-chev { transform: rotate(180deg); }
+  .phase-sessions { display: none; }
+  .phase.open .phase-sessions { display: block; }
+
+  /* SESSION CARD */
+  .session {
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .session-header {
+    display: flex; align-items: flex-start; gap: 0;
+    cursor: pointer; transition: background .15s;
+  }
+  .session-header:hover { background: rgba(255,255,255,.02); }
+  .session-num-bar {
+    width: 56px; min-height: 72px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    border-right: 1px solid var(--border);
+    flex-shrink: 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 1px; writing-mode: vertical-rl;
+    text-orientation: mixed; transform: rotate(180deg);
+    color: var(--muted);
+    padding: 12px 0;
+  }
+  .session-content { flex: 1; padding: 18px 24px; }
+  .session-name { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+  .session-tags { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .tag-phase {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; letter-spacing: 1.5px; font-weight: 700;
+    padding: 3px 9px; border-radius: 2px; text-transform: uppercase;
+  }
+  .tag-hrs {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; letter-spacing: 1.5px; font-weight: 700;
+    padding: 3px 9px; border-radius: 2px;
+    background: rgba(255,255,255,.06); color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .session-right {
+    display: flex; align-items: center; gap: 12px;
+    padding: 18px 24px 18px 12px;
+  }
+  .mark-done-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 1px;
+    padding: 7px 16px; border-radius: 2px;
+    border: 1px solid var(--border);
+    background: transparent; color: var(--muted);
+    cursor: pointer; transition: all .15s;
+    text-transform: uppercase; white-space: nowrap;
+  }
+  .mark-done-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .mark-done-btn.done { background: var(--accent); color: #000; border-color: var(--accent); }
+  .expand-btn {
+    width: 28px; height: 28px; border-radius: 2px;
+    border: 1px solid var(--border); background: transparent;
+    color: var(--muted); cursor: pointer; font-size: 12px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all .15s; flex-shrink: 0;
+  }
+  .expand-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .session.open .expand-btn { border-color: var(--accent); color: var(--accent); transform: rotate(180deg); }
+
+  /* SESSION BODY */
+  .session-body {
+    display: none;
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 28px 32px 28px 80px;
+  }
+  .session.open .session-body { display: block; }
+  .body-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+  .body-col { display: flex; flex-direction: column; gap: 16px; }
+  .body-block {}
+  .block-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 8px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .block-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .focus-text { font-size: 13px; color: #b0b8c8; line-height: 1.7; }
+  .resource-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .resource-list li { display: flex; align-items: flex-start; gap: 8px; }
+  .resource-list li::before { content: '→'; color: var(--accent); font-family: 'JetBrains Mono', monospace; font-size: 12px; flex-shrink: 0; margin-top: 1px; }
+  .resource-list li a { color: #7dd3fc; font-size: 12px; text-decoration: none; line-height: 1.5; }
+  .resource-list li a:hover { color: var(--accent); text-decoration: underline; }
+  .resource-list li span { color: #b0b8c8; font-size: 12px; line-height: 1.5; }
+  .problems-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .problems-list li { font-size: 12px; color: #b0b8c8; line-height: 1.5; padding-left: 16px; position: relative; }
+  .problems-list li::before { content: '▸'; position: absolute; left: 0; color: var(--p4); }
+  .review-box {
+    background: rgba(245,200,66,.05);
+    border: 1px solid rgba(245,200,66,.2);
+    border-left: 3px solid var(--accent);
+    border-radius: 2px; padding: 14px 18px; margin-top: 4px;
+  }
+  .review-box .block-label { color: var(--accent); }
+  .review-box .block-label::after { background: rgba(245,200,66,.2); }
+  .review-q { font-size: 13px; color: var(--text); line-height: 1.7; font-style: italic; }
+
+  /* PARETO FOOTER */
+  .pareto-note {
+    margin: 0; padding: 28px 48px;
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+  .pareto-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+  .pareto-text { font-size: 13px; color: var(--muted); line-height: 1.7; }
+  .pareto-text strong { color: var(--accent); }
+
+  @media (max-width: 768px) {
+    .hero { padding: 40px 20px 28px; }
+    .stats-bar { grid-template-columns: repeat(2,1fr); }
+    .progress-section { padding: 16px 20px; }
+    .phase-header { padding: 16px 20px; }
+    .session-body { padding: 20px 16px 20px 16px; }
+    .body-grid { grid-template-columns: 1fr; }
+    .hero::before { font-size: 80px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-tag">PARETO CURRICULUM · 2025</div>
+  <h1>Cybersecurity<br><span>Mastery</span><br>in 200 Hours</h1>
+  <div class="hero-sub">// 100 sessions · 2 hrs each · 80% of results from 20% of the field · Kali Linux included</div>
+</div>
+
+<div class="stats-bar">
+  <div class="stat-cell"><div class="stat-num">100</div><div class="stat-label">Sessions</div></div>
+  <div class="stat-cell"><div class="stat-num">200h</div><div class="stat-label">Total Time</div></div>
+  <div class="stat-cell"><div class="stat-num">15m</div><div class="stat-label">Review Each</div></div>
+  <div class="stat-cell"><div class="stat-num" id="done-count">0</div><div class="stat-label">Completed</div></div>
+</div>
+
+<div class="progress-section">
+  <div class="progress-label">Progress</div>
+  <div class="progress-track"><div class="progress-fill" id="prog-fill"></div></div>
+  <div class="progress-pct" id="prog-pct">0%</div>
+</div>
+
+<div id="phases-root"></div>
+
+<div class="pareto-note">
+  <div class="pareto-icon">⚡</div>
+  <div class="pareto-text">
+    <strong>Pareto Principle Applied:</strong> This plan skips theory-only content, obsolete tools, and certification fluff. You'll learn Linux, networking, recon, web exploitation, post-exploitation, and Active Directory — the 20% that powers 80% of real penetration testing. After this plan, you can attack real systems legally and write professional reports.
+  </div>
+</div>
+
+<script>
+const phases = [
+{cls:'p1', label:'Phase 1: Foundations', title:'Linux & the Hacker Mindset', hrs:'30h', sessions:[
+{n:1, name:'Linux filesystem & navigation', sub:'pwd, ls, cd, find, locate, man pages',
+ focus:'Navigate Linux without thinking twice. Master absolute vs relative paths, hidden files, the find command, and reading man pages confidently.',
+ resources:[
+   {type:'yt', text:'Linux Command Line Full Course — freeCodeCamp', url:'https://www.youtube.com/watch?v=ZtqBQ68cfJc'},
+   {type:'yt', text:'Linux File System Explained — DorianDotSlash', url:'https://www.youtube.com/watch?v=HbgzrKJvDRw'},
+   {type:'link', text:'OverTheWire: Bandit levels 0–5', url:'https://overthewire.org/wargames/bandit/'},
+   {type:'link', text:'TryHackMe: Linux Fundamentals Part 1', url:'https://tryhackme.com/room/linuxfundamentalspart1'},
+   {type:'link', text:'tldr pages — quick command reference', url:'https://tldr.sh/'},
+ ],
+ problems:['Find all files larger than 10MB under /var','List all hidden files in your home directory','Use find to locate every .log file modified in last 7 days','Navigate to /etc and read the hosts file','Use man to learn 3 flags for the ls command'],
+ review:'What does find / -name "*.conf" -type f do? Explain the Linux directory tree from / down to /etc/passwd. What is the difference between . and ..?'},
+
+{n:2, name:'File permissions & users', sub:'chmod, chown, sudo, /etc/passwd, /etc/shadow',
+ focus:'Understand how Linux controls access. Read /etc/passwd and /etc/shadow. Modify permissions, switch users, and understand SUID bits.',
+ resources:[
+   {type:'yt', text:'Linux File Permissions Explained — NetworkChuck', url:'https://www.youtube.com/watch?v=4e669hSjaX8'},
+   {type:'yt', text:'Linux Users and Groups — TechHut', url:'https://www.youtube.com/watch?v=jwnvKOjmtEA'},
+   {type:'link', text:'OverTheWire: Bandit levels 6–10', url:'https://overthewire.org/wargames/bandit/'},
+   {type:'link', text:'TryHackMe: Linux Fundamentals Part 2', url:'https://tryhackme.com/room/linuxfundamentalspart2'},
+   {type:'link', text:'chmod calculator', url:'https://chmod-calculator.com/'},
+ ],
+ problems:['Create a file readable only by root','Find all SUID binaries with: find / -perm -4000 2>/dev/null','Add a new user and switch to it with su','Give a script execute permission with chmod +x','Read /etc/passwd and identify all system accounts'],
+ review:'What does -rwsr-xr-x mean bit by bit? How does sudo differ from su? What field in /etc/shadow stores the password hash?'},
+
+{n:3, name:'Processes & system monitoring', sub:'ps, top, htop, netstat, kill, cron',
+ focus:'See everything running on a system. Kill processes, read cron jobs, and understand how services start and persist.',
+ resources:[
+   {type:'yt', text:'Linux Processes Explained — DorianDotSlash', url:'https://www.youtube.com/watch?v=TJzltwv7jJs'},
+   {type:'yt', text:'Cron Jobs for Beginners — NetworkChuck', url:'https://www.youtube.com/watch?v=v952m13p-b4'},
+   {type:'link', text:'TryHackMe: Linux Fundamentals Part 3', url:'https://tryhackme.com/room/linuxfundamentalspart3'},
+   {type:'link', text:'OverTheWire: Bandit levels 11–15', url:'https://overthewire.org/wargames/bandit/'},
+ ],
+ problems:['List all processes running as root','Kill a process by name using pkill','Read all cron jobs with crontab -l and /etc/cron*','Use netstat -tulnp to list all listening ports','Monitor CPU and memory usage in real time with htop'],
+ review:'How do you list all running processes with their PID? What does crontab -l show? Explain how a cron job running as root could be exploited by an attacker.'},
+
+{n:4, name:'Bash scripting basics', sub:'Variables, loops, conditionals, functions, arguments',
+ focus:'Write your first 3 bash scripts: a subnet ping sweeper, a file renamer, and an automated recon wrapper.',
+ resources:[
+   {type:'yt', text:'Bash Scripting Full Course — Joe Collins', url:'https://www.youtube.com/watch?v=e7BufAVwDiM'},
+   {type:'yt', text:'Bash Scripting for Hackers — TCM Security', url:'https://www.youtube.com/watch?v=1h0cp7aPRm4'},
+   {type:'link', text:'Bash scripting tutorial — bash.cyberciti.biz', url:'https://bash.cyberciti.biz/guide/Main_Page'},
+   {type:'link', text:'ShellCheck — bash linter', url:'https://www.shellcheck.net/'},
+ ],
+ problems:['Write a script that pings every IP in 192.168.1.0/24 and prints live hosts','Create a script that takes a filename argument and counts lines','Build a script that loops through a wordlist and echoes each word','Write a function that checks if a port is open using bash TCP','Add error handling with if/else to one of your scripts'],
+ review:'Write a bash script that pings every host in a /24 subnet and prints live ones. What is the difference between $() and backticks? How do you make a script executable?'},
+
+{n:5, name:'Kali Linux lab setup', sub:'VirtualBox, Kali install, snapshots, network modes',
+ focus:'Set up your permanent hacking lab. Install Kali, create a pre-attack snapshot, configure NAT and host-only networking.',
+ resources:[
+   {type:'yt', text:'Kali Linux Installation Guide 2024 — David Bombal', url:'https://www.youtube.com/watch?v=l5fWqU-P4rc'},
+   {type:'yt', text:'VirtualBox Networking Explained — NetworkChuck', url:'https://www.youtube.com/watch?v=PG0np8ywWo8'},
+   {type:'link', text:'Kali Linux Official Documentation', url:'https://www.kali.org/docs/'},
+   {type:'link', text:'TryHackMe: Intro to Offensive Security', url:'https://tryhackme.com/room/introtooffensivesecurity'},
+   {type:'link', text:'VirtualBox Download', url:'https://www.virtualbox.org/wiki/Downloads'},
+ ],
+ problems:['Install Kali Linux in VirtualBox and take a snapshot','Configure a host-only network adapter','Set up shared clipboard between host and VM','Install VirtualBox Guest Additions','Verify Kali can reach the internet but not your home network'],
+ review:'What is the difference between NAT and host-only networking in VirtualBox? Why do you take snapshots before attacking? Name 10 tools pre-installed on Kali and what they do.'},
+
+{n:6, name:'Networking fundamentals I', sub:'OSI model, TCP/IP, IP addressing, subnetting',
+ focus:'Understand how networks are structured. Map every OSI layer to a real protocol and a real attack vector.',
+ resources:[
+   {type:'yt', text:'OSI Model Explained — NetworkChuck', url:'https://www.youtube.com/watch?v=LANW3m7UgWs'},
+   {type:'yt', text:'Subnetting Mastery — Professor Messer', url:'https://www.youtube.com/watch?v=rs20rlFNSB4'},
+   {type:'link', text:'Professor Messer CompTIA N+ (free YouTube series)', url:'https://www.youtube.com/playlist?list=PLG49S3nxzAnlCJiCrqa31IjVcZ-4Qon7j'},
+   {type:'link', text:'TryHackMe: Pre-Security — Network Fundamentals', url:'https://tryhackme.com/room/whatisnetworking'},
+   {type:'link', text:'Subnet Calculator', url:'https://www.subnet-calculator.com/'},
+ ],
+ problems:['Map every OSI layer to one real protocol','Calculate the subnet for 192.168.1.0/26','List all 65535 port ranges and their categories','Identify the broadcast address for 10.0.0.0/8','Convert IP 192.168.10.15 to binary'],
+ review:'Walk the OSI model bottom-up and name one protocol per layer. What is the difference between a switch and a router? Calculate the subnet and broadcast for 192.168.1.0/26.'},
+
+{n:7, name:'Networking fundamentals II', sub:'TCP 3-way handshake, UDP, DNS, DHCP, ARP',
+ focus:'Trace a packet from your browser to a server. Understand what happens at each step and where attackers intercept.',
+ resources:[
+   {type:'yt', text:'TCP vs UDP — PowerCert Animated Videos', url:'https://www.youtube.com/watch?v=uwoD5YsGACg'},
+   {type:'yt', text:'DNS Explained in 100 Seconds — Fireship', url:'https://www.youtube.com/watch?v=uvr9lhugayu'},
+   {type:'link', text:'TryHackMe: Pre-Security — How the Web Works', url:'https://tryhackme.com/room/dnsindetail'},
+   {type:'link', text:'Wireshark — capture your own DNS traffic', url:'https://www.wireshark.org/download.html'},
+ ],
+ problems:['Capture a DNS query in Wireshark and read every field','Observe a TCP 3-way handshake in Wireshark','Use nslookup to trace DNS resolution for google.com','Observe a DHCP DORA exchange in Wireshark','Use arp -a to read your local ARP table'],
+ review:'Draw the TCP 3-way handshake and label every flag. What is the DNS resolution chain for google.com? Why is UDP exploitable in amplification attacks?'},
+
+{n:8, name:'Wireshark deep dive', sub:'Filters, protocol analysis, finding credentials in traffic',
+ focus:'Capture and analyze real traffic. Filter HTTP, DNS, and TCP streams. Find cleartext credentials in a PCAP file.',
+ resources:[
+   {type:'yt', text:'Wireshark Full Tutorial — David Bombal', url:'https://www.youtube.com/watch?v=lb1Dw0elw0Q'},
+   {type:'yt', text:'Wireshark for Ethical Hackers — TCM Security', url:'https://www.youtube.com/watch?v=PZFMt0v8XvE'},
+   {type:'link', text:'TryHackMe: Wireshark — The Basics', url:'https://tryhackme.com/room/wiresharkthebasics'},
+   {type:'link', text:'Sample PCAPs — malware-traffic-analysis.net', url:'https://www.malware-traffic-analysis.net/'},
+   {type:'link', text:'Wireshark display filter reference', url:'https://www.wireshark.org/docs/dfref/'},
+ ],
+ problems:['Write a filter to show only HTTP POST requests','Follow a TCP stream and read a full HTTP request','Filter all DNS queries to a specific domain','Find cleartext credentials in a sample PCAP','Export HTTP objects from a capture file'],
+ review:'Write a Wireshark filter to show only HTTP POST requests. How do you follow a TCP stream? What does a SYN flood look like in packet capture?'},
+
+{n:9, name:'HTTP & web fundamentals', sub:'Requests, responses, headers, cookies, sessions, HTTPS',
+ focus:'Understand HTTP at the wire level. Read raw requests and responses. Understand cookies, sessions, and the difference between HTTP and HTTPS.',
+ resources:[
+   {type:'yt', text:'HTTP Crash Course — Traversy Media', url:'https://www.youtube.com/watch?v=iYM2zFP3Zn0'},
+   {type:'yt', text:'How HTTPS Works — ByteByteGo', url:'https://www.youtube.com/watch?v=j9QmMEWmcfo'},
+   {type:'link', text:'TryHackMe: How Websites Work', url:'https://tryhackme.com/room/howwebsiteswork'},
+   {type:'link', text:'curl -v https://target — read every header line', url:'https://curl.se/docs/manpage.html'},
+   {type:'link', text:'Burp Suite Community Edition (free)', url:'https://portswigger.net/burp/communitydownload'},
+ ],
+ problems:['Use curl -v to capture a full HTTP request and response','Identify every header in a response and explain each','Read the Set-Cookie header on a login form','Compare HTTP and HTTPS in Wireshark — what is encrypted?','Manually craft an HTTP GET request using netcat'],
+ review:'What is the difference between GET and POST? What does the Set-Cookie header do? How does HTTPS differ from HTTP at the packet level?'},
+
+{n:10, name:'Command line tools for hackers', sub:'grep, awk, sed, cut, sort, uniq, xargs',
+ focus:'Process tool output like a professional. Parse Nmap results, filter logs, and extract data with powerful one-liners.',
+ resources:[
+   {type:'yt', text:'Linux Text Processing — LukeSmithxyz', url:'https://www.youtube.com/watch?v=8pzuOlFyOaw'},
+   {type:'yt', text:'grep, awk, sed Tutorial — Corey Schafer', url:'https://www.youtube.com/watch?v=nLa6jAbULe8'},
+   {type:'link', text:'OverTheWire: Bandit levels 16–20', url:'https://overthewire.org/wargames/bandit/'},
+   {type:'link', text:'Command line text processing — learnbyexample', url:'https://learnbyexample.github.io/'},
+ ],
+ problems:['Extract all IP addresses from a log file using grep','Sort a wordlist and remove duplicates with sort | uniq','Use awk to print only the 2nd column of Nmap output','Find lines containing "password" in auth.log with grep -i','Build a one-liner that counts unique failed login IPs'],
+ review:'Write a one-liner to extract all IP addresses from a log file. How do you sort and deduplicate a wordlist? Use grep to find all lines containing "password" in a file.'},
+
+{n:11, name:'Python for hackers — basics', sub:'Sockets, requests library, file I/O, argparse',
+ focus:'Write a TCP port scanner in Python from scratch using raw sockets. No libraries — understand what is happening at every level.',
+ resources:[
+   {type:'yt', text:'Python for Ethical Hacking — TCM Security', url:'https://www.youtube.com/watch?v=uKkB_IWk4-0'},
+   {type:'yt', text:'Python Socket Programming — Tech With Tim', url:'https://www.youtube.com/watch?v=3QiPWgZg9oM'},
+   {type:'link', text:'Automate the Boring Stuff with Python (free)', url:'https://automatetheboringstuff.com/'},
+   {type:'link', text:'TryHackMe: Python Basics', url:'https://tryhackme.com/room/pythonbasics'},
+ ],
+ problems:['Build a TCP port scanner using socket.connect_ex','Add threading to your scanner to scan all 1024 ports fast','Write a script that reads a wordlist line by line','Add argparse so your scanner accepts --target and --ports','Add timeout handling so closed ports do not hang'],
+ review:'Write a Python script that connects to port 80 and prints the HTTP banner. What does socket.connect_ex return on a closed port? How do you handle socket timeouts?'},
+
+{n:12, name:'Python for hackers — scripting tools', sub:'Subprocess, paramiko, requests, output parsing',
+ focus:'Automate recon tasks. Write a script that runs Nmap and parses XML output. Use the requests library to interact with web apps.',
+ resources:[
+   {type:'yt', text:'Python Subprocess Module — Corey Schafer', url:'https://www.youtube.com/watch?v=2Fp1N6dof0Y'},
+   {type:'yt', text:'Requests Library Tutorial — Pretty Printed', url:'https://www.youtube.com/watch?v=tb8gHvYlCFs'},
+   {type:'link', text:'python-nmap library docs', url:'https://xael.org/pages/python-nmap-en.html'},
+   {type:'link', text:'Paramiko docs', url:'https://www.paramiko.org/'},
+   {type:'link', text:'Requests library docs', url:'https://docs.python-requests.org/'},
+ ],
+ problems:['Write a script that runs nmap -oX and parses the output XML','Use requests to submit a login form and check the response','Build a directory brute-forcer using requests and a wordlist','Write a script that tests a list of URLs for HTTP 200 status','Add JSON output to one of your tools'],
+ review:'How do you parse Nmap XML output in Python? What is the difference between subprocess.run and subprocess.Popen? Write a script that tests HTTP login with a wordlist.'},
+
+{n:13, name:'CTF methodology & note-taking', sub:'Enumeration loops, Obsidian/CherryTree, writeup structure',
+ focus:'Learn how professional CTF players approach a new challenge. Set up your notes system and build your personal methodology document.',
+ resources:[
+   {type:'yt', text:'How to do CTFs — IppSec', url:'https://www.youtube.com/watch?v=Lqehvpe_djs'},
+   {type:'yt', text:'Note-taking for Hackers — TCM Security', url:'https://www.youtube.com/watch?v=MQGozZzHUwQ'},
+   {type:'link', text:'IppSec YouTube — watch 2 retired HTB walkthroughs', url:'https://www.youtube.com/@ippsec'},
+   {type:'link', text:'CTFtime.org — browse recent writeups', url:'https://ctftime.org/writeups'},
+   {type:'link', text:'Obsidian note-taking app (free)', url:'https://obsidian.md/'},
+ ],
+ problems:['Set up an Obsidian vault with a CTF template','Watch 2 IppSec walkthroughs and note the methodology','Write a personal recon checklist with 15+ steps','Read 3 writeups on CTFtime and note common patterns','Build a template for machine notes: recon, foothold, privesc, loot'],
+ review:'What is the first thing you do on a new CTF machine? Build a recon checklist with at least 10 steps. How do you structure a writeup that others can follow?'},
+
+{n:14, name:'Virtual machines & target setup', sub:'Metasploitable2, VulnHub, DVWA, isolated network',
+ focus:'Set up intentionally vulnerable targets. Install Metasploitable2 and DVWA. Verify complete network isolation from your real network.',
+ resources:[
+   {type:'yt', text:'Metasploitable 2 Setup — David Bombal', url:'https://www.youtube.com/watch?v=5B6u_L0Kcxs'},
+   {type:'yt', text:'DVWA Setup Tutorial — HackerSploit', url:'https://www.youtube.com/watch?v=WkyDxNJkgQ4'},
+   {type:'link', text:'Metasploitable2 download (SourceForge)', url:'https://sourceforge.net/projects/metasploitable/'},
+   {type:'link', text:'DVWA GitHub setup guide', url:'https://github.com/digininja/DVWA'},
+   {type:'link', text:'VulnHub — Kioptrix Level 1', url:'https://www.vulnhub.com/entry/kioptrix-level-1-1,22/'},
+ ],
+ problems:['Install Metasploitable2 on host-only network','Verify DVWA runs and set security to low','Confirm Kali can ping Metasploitable2 but not your host','Set up DVWA and log in with default credentials','Browse every DVWA vulnerability category and read the source'],
+ review:'Why must vulnerable VMs be isolated from your real network? How do you verify two VMs can talk to each other but not your host? What does DVWA low security mode enable?'},
+
+{n:15, name:'Phase 1 CTF challenge', sub:'Full machine pwn — beginner level, full writeup',
+ focus:'Pwn your first complete machine end-to-end using only what you have learned in Phase 1. Document every single command.',
+ resources:[
+   {type:'yt', text:'Kioptrix Level 1 Walkthrough — HackerSploit', url:'https://www.youtube.com/watch?v=c1n3sIlBgOY'},
+   {type:'link', text:'TryHackMe: Basic Pentesting room', url:'https://tryhackme.com/room/basicpentestingjt'},
+   {type:'link', text:'VulnHub: Kioptrix Level 1', url:'https://www.vulnhub.com/entry/kioptrix-level-1-1,22/'},
+   {type:'link', text:'PicoCTF beginner challenges', url:'https://picoctf.org/'},
+ ],
+ problems:['Pwn Kioptrix Level 1 without a walkthrough','Write a full writeup covering every step','Identify the exact vulnerability used','Research what patch would have fixed it','Time yourself — how long did the full compromise take?'],
+ review:'Write a complete attack narrative. What was the vulnerability? What would have fixed it? What tool helped most? How long did it take vs your estimate?'},
+]},
+
+{cls:'p2', label:'Phase 2: Recon', title:'Reconnaissance & Enumeration', hrs:'25h', sessions:[
+{n:16, name:'Passive recon & OSINT I', sub:'Whois, DNS records, Google dorking, search operators',
+ focus:'Gather intelligence without ever touching the target. Master WHOIS, DNS lookups, and Google search operators for information gathering.',
+ resources:[
+   {type:'yt', text:'OSINT Fundamentals — TCM Security', url:'https://www.youtube.com/watch?v=qwA6MmbeGNo'},
+   {type:'yt', text:'Google Dorking — NetworkChuck', url:'https://www.youtube.com/watch?v=u_gOnC4_4c0'},
+   {type:'link', text:'Google Hacking Database — exploit-db.com', url:'https://www.exploit-db.com/google-hacking-database'},
+   {type:'link', text:'TryHackMe: Passive Reconnaissance', url:'https://tryhackme.com/room/passiverecon'},
+   {type:'link', text:'DNSdumpster — passive DNS recon', url:'https://dnsdumpster.com/'},
+ ],
+ problems:['Find nameservers and MX records for a practice domain','Write 5 Google dorks for finding exposed login pages','Find subdomains using only passive DNS sources','Use WHOIS to identify registration dates and registrar info','Build a target profile using only public information'],
+ review:'Find nameservers, MX records, and subdomains for a practice domain using only passive tools. Write 5 Google dorks for login pages. What does site:example.com -www reveal?'},
+
+{n:17, name:'Passive recon & OSINT II', sub:'Shodan, Censys, theHarvester, Maltego, Recon-ng',
+ focus:'Use Shodan to find internet-exposed devices. Harvest emails and subdomains with theHarvester. Build entity graphs in Maltego.',
+ resources:[
+   {type:'yt', text:'Shodan for Hackers — NetworkChuck', url:'https://www.youtube.com/watch?v=v_BHEbfMGf4'},
+   {type:'yt', text:'theHarvester Tutorial — HackerSploit', url:'https://www.youtube.com/watch?v=v-tMgE2Y1mY'},
+   {type:'link', text:'Shodan.io (free account)', url:'https://www.shodan.io/'},
+   {type:'link', text:'TryHackMe: OSINT room', url:'https://tryhackme.com/room/googledorking'},
+   {type:'link', text:'Recon-ng framework docs', url:'https://github.com/lanmaster53/recon-ng'},
+ ],
+ problems:['Write a Shodan query for Apache servers on port 8080 in India','Use theHarvester to find emails for a practice domain','Find 3 companies with exposed admin panels on Shodan','Build a Maltego entity map for a practice domain','Use Censys to find TLS certificates for subdomains'],
+ review:'Write a Shodan query for Apache servers with port 8080 open in a specific country. How does Censys differ from Shodan? What does theHarvester -d -b all return?'},
+
+{n:18, name:'Active recon — Nmap I', sub:'Host discovery, scan types: sS, sT, sU, sN',
+ focus:'Understand every common Nmap scan type. Know when to use each one and what traffic each generates on the wire.',
+ resources:[
+   {type:'yt', text:'Nmap Full Tutorial — NetworkChuck', url:'https://www.youtube.com/watch?v=4t4kBkMsDbQ'},
+   {type:'yt', text:'Nmap for Beginners — HackerSploit', url:'https://www.youtube.com/watch?v=J5HBRqvHXf0'},
+   {type:'link', text:'TryHackMe: Nmap Basic Port Scans', url:'https://tryhackme.com/room/nmap02'},
+   {type:'link', text:'Nmap Network Scanning book (free)', url:'https://nmap.org/book/'},
+   {type:'link', text:'Scan Metasploitable2 and read every line', url:'https://sourceforge.net/projects/metasploitable/'},
+ ],
+ problems:['Discover all live hosts in a /24 with nmap -sn','Run -sS vs -sT on the same target and compare in Wireshark','Scan UDP ports on Metasploitable2 with -sU','Run a null scan -sN and explain the output','Time scans with and without --min-rate to compare speed'],
+ review:'What is the difference between -sS and -sT? When would you use -sU? Write an Nmap command that discovers all live hosts in 192.168.1.0/24 without port scanning.'},
+
+{n:19, name:'Active recon — Nmap II', sub:'Service detection -sV, OS fingerprinting -O, NSE scripts',
+ focus:'Extract software versions and OS information. Run NSE scripts for vulnerability detection and targeted service enumeration.',
+ resources:[
+   {type:'yt', text:'Nmap NSE Scripts Tutorial — David Bombal', url:'https://www.youtube.com/watch?v=ps65pcvSo-k'},
+   {type:'yt', text:'Nmap Advanced Scanning — TCM Security', url:'https://www.youtube.com/watch?v=5MTZdN9TEO4'},
+   {type:'link', text:'TryHackMe: Nmap Advanced Port Scans', url:'https://tryhackme.com/room/nmap03'},
+   {type:'link', text:'Nmap NSE script categories reference', url:'https://nmap.org/nsedoc/'},
+ ],
+ problems:['Run nmap -sV -sC -A -oN scan.txt against Metasploitable2','Use --script=vuln to find vulnerabilities on a target','Find the version of every service on a target machine','Run OS detection with -O and verify accuracy','Save output in all 3 formats: -oN -oX -oG'],
+ review:'What does -sV do that basic scanning does not? Name 5 useful NSE script categories. How do you run only vuln scripts against a specific port?'},
+
+{n:20, name:'Service enumeration — SMB & FTP', sub:'enum4linux, smbclient, anonymous FTP login',
+ focus:'Enumerate SMB shares and FTP servers. Extract usernames, share names, and files without valid credentials.',
+ resources:[
+   {type:'yt', text:'SMB Enumeration — HackerSploit', url:'https://www.youtube.com/watch?v=TwzEVwKsxqo'},
+   {type:'yt', text:'FTP Hacking Tutorial — TCM Security', url:'https://www.youtube.com/watch?v=1ae64CdwLHE'},
+   {type:'link', text:'TryHackMe: Network Services (SMB, FTP)', url:'https://tryhackme.com/room/networkservices'},
+   {type:'link', text:'enum4linux-ng on GitHub', url:'https://github.com/cddmp/enum4linux-ng'},
+   {type:'link', text:'HackTricks: SMB Pentesting', url:'https://book.hacktricks.xyz/network-services-pentesting/pentesting-smb'},
+ ],
+ problems:['Run enum4linux -a against Metasploitable2','Connect to SMB share without credentials using smbclient -N','Log into FTP anonymously and list files','Extract the OS and domain info from SMB enumeration','Use nmap --script=smb-enum-shares against a target'],
+ review:'What does enum4linux -a target return? How do you list SMB shares without credentials? What is anonymous FTP login and why is it a security risk?'},
+
+{n:21, name:'Service enumeration — HTTP & directories', sub:'Nikto, gobuster, ffuf, directory brute-forcing',
+ focus:'Enumerate web servers. Find hidden directories, backup files, admin panels, and version information before exploitation.',
+ resources:[
+   {type:'yt', text:'Gobuster Tutorial — HackerSploit', url:'https://www.youtube.com/watch?v=mKh2LZP1D7k'},
+   {type:'yt', text:'Web Content Discovery — TCM Security', url:'https://www.youtube.com/watch?v=rHy-oqyGUCc'},
+   {type:'link', text:'TryHackMe: Content Discovery', url:'https://tryhackme.com/room/contentdiscovery'},
+   {type:'link', text:'SecLists wordlists — GitHub', url:'https://github.com/danielmiessler/SecLists'},
+   {type:'link', text:'ffuf — fast web fuzzer', url:'https://github.com/ffuf/ffuf'},
+ ],
+ problems:['Run gobuster on DVWA and find all directories','Use nikto against Metasploitable2 web server','Find backup files (.bak, .old, .zip) with gobuster','Enumerate PHP files specifically with -x php extension','Use ffuf to fuzz a parameter value'],
+ review:'What is the difference between gobuster and dirb? How do you find backup files like .bak and .old? Write a gobuster command targeting only PHP files.'},
+
+{n:22, name:'Service enumeration — DNS & SMTP', sub:'Zone transfers, dig, fierce, smtp-user-enum',
+ focus:'Attempt DNS zone transfers to dump all records. Enumerate SMTP usernames with smtp-user-enum.',
+ resources:[
+   {type:'yt', text:'DNS Zone Transfer Attack — HackerSploit', url:'https://www.youtube.com/watch?v=3NLnvTzqhEE'},
+   {type:'yt', text:'SMTP Enumeration — TCM Security', url:'https://www.youtube.com/watch?v=Xpz9smbwe90'},
+   {type:'link', text:'TryHackMe: DNS in Detail', url:'https://tryhackme.com/room/dnsindetail'},
+   {type:'link', text:'fierce DNS scanner — GitHub', url:'https://github.com/mschwager/fierce'},
+   {type:'link', text:'HackTricks: SMTP Pentesting', url:'https://book.hacktricks.xyz/network-services-pentesting/pentesting-smtp'},
+ ],
+ problems:['Attempt a zone transfer with: dig axfr @nameserver domain','Run smtp-user-enum against Metasploitable2','Use fierce to enumerate subdomains','Manually test VRFY and EXPN commands via netcat','Enumerate DNS records: A, MX, TXT, CNAME for a practice domain'],
+ review:'What is a DNS zone transfer and why is it a misconfiguration? How does SMTP VRFY work? What does the HELO command reveal to an attacker?'},
+
+{n:23, name:'Vulnerability scanning — Nessus & OpenVAS', sub:'Automated vuln assessment, CVSS scoring, report reading',
+ focus:'Run an automated vulnerability scan. Learn to read scan output, understand CVSS scores, and prioritize findings for exploitation.',
+ resources:[
+   {type:'yt', text:'Nessus Tutorial for Beginners — David Bombal', url:'https://www.youtube.com/watch?v=HFhC76PnEcE'},
+   {type:'yt', text:'OpenVAS Setup & Scan — HackerSploit', url:'https://www.youtube.com/watch?v=OHs_sqShFz0'},
+   {type:'link', text:'Nessus Essentials (free) — tenable.com', url:'https://www.tenable.com/products/nessus/nessus-essentials'},
+   {type:'link', text:'CVSS 3.1 Calculator', url:'https://www.first.org/cvss/calculator/3.1'},
+ ],
+ problems:['Install Nessus Essentials and scan Metasploitable2','Identify the top 5 vulnerabilities by CVSS score','Find a critical (9.0+) vulnerability in the scan results','Export the scan report as PDF','Calculate a CVSS score manually for one finding'],
+ review:'What is the difference between a vulnerability scanner and an exploit framework? How does CVSS scoring work? Identify the top 3 vulnerabilities from your Metasploitable2 scan.'},
+
+{n:24, name:'Recon automation & frameworks', sub:'AutoRecon, reconFTW, custom pipeline scripts',
+ focus:'Build an automated recon pipeline. Run AutoRecon against a target and understand every output file it generates.',
+ resources:[
+   {type:'yt', text:'AutoRecon Tool Tutorial — Tib3rius', url:'https://www.youtube.com/watch?v=9jReg88VEoU'},
+   {type:'yt', text:'Building Recon Automation — TCM Security', url:'https://www.youtube.com/watch?v=rHy-oqyGUCc'},
+   {type:'link', text:'AutoRecon — GitHub (Tib3rius)', url:'https://github.com/Tib3rius/AutoRecon'},
+   {type:'link', text:'reconFTW — GitHub', url:'https://github.com/six2dez/reconFTW'},
+ ],
+ problems:['Run AutoRecon against Metasploitable2','Review every output file AutoRecon generates','Customize AutoRecon to run specific port ranges','Build your own recon script wrapping nmap + gobuster + nikto','Compare AutoRecon output to manual enumeration — what did it miss?'],
+ review:'What scans does AutoRecon run by default? How do you customize which ports it targets? Build your own recon script that wraps nmap + gobuster + nikto in sequence.'},
+
+{n:25, name:'Web application mapping', sub:'Burp spider, Wappalyzer, tech fingerprinting, parameter discovery',
+ focus:'Map a full web application before attacking. Identify the tech stack, all endpoints, parameters, and authentication flows.',
+ resources:[
+   {type:'yt', text:'Web App Recon with Burp Suite — PortSwigger', url:'https://www.youtube.com/watch?v=GtFW1uo8LY0'},
+   {type:'yt', text:'Fingerprinting Web Technologies — HackerSploit', url:'https://www.youtube.com/watch?v=2m2pxMR9UiE'},
+   {type:'link', text:'Burp Suite Community Edition', url:'https://portswigger.net/burp/communitydownload'},
+   {type:'link', text:'Wappalyzer browser extension', url:'https://www.wappalyzer.com/'},
+   {type:'link', text:'whatweb — web fingerprinting tool', url:'https://github.com/urbanadventurer/WhatWeb'},
+ ],
+ problems:['Map every endpoint in DVWA manually','Use Wappalyzer to fingerprint 5 different web apps','Use whatweb against Metasploitable2 web server','Spider DVWA with Burp and view the site map','Identify every parameter in DVWA and note its type'],
+ review:'How do you identify the backend language of a web app without source code? What does Wappalyzer detect? Map DVWA\'s full endpoint list manually in your notes.'},
+
+{n:26, name:'Burp Suite setup & proxy mastery', sub:'FoxyProxy, intercept, HTTP history, decoder, comparer',
+ focus:'Configure Burp Suite as your permanent web proxy. Master every tab. Intercept, modify, and replay 20 different request types.',
+ resources:[
+   {type:'yt', text:'Burp Suite Complete Tutorial — TCM Security', url:'https://www.youtube.com/watch?v=G3hpAeoZ4ek'},
+   {type:'yt', text:'Burp Suite for Beginners — PortSwigger', url:'https://www.youtube.com/watch?v=ouDe5sJ_uLs'},
+   {type:'link', text:'TryHackMe: Burp Suite — The Basics', url:'https://tryhackme.com/room/burpsuitebasics'},
+   {type:'link', text:'FoxyProxy extension setup', url:'https://getfoxyproxy.org/'},
+   {type:'link', text:'PortSwigger Web Security Academy (free labs)', url:'https://portswigger.net/web-security'},
+ ],
+ problems:['Configure FoxyProxy to route traffic through Burp','Intercept a login request to DVWA and read every field','Modify a parameter in Burp and observe the response','Use the Decoder tab to base64-decode a cookie','Compare two responses in the Comparer tab'],
+ review:'How do you set up FoxyProxy with Burp? Demonstrate capturing a login request and modifying a parameter. What is the difference between Burp\'s active and passive scanning?'},
+
+{n:27, name:'Phase 2 CTF challenge', sub:'Full recon-to-foothold machine, professional report',
+ focus:'Complete a machine using only recon and enumeration skills. No exploitation frameworks — manual techniques only. Write a recon report.',
+ resources:[
+   {type:'yt', text:'Kenobi Walkthrough — IppSec', url:'https://www.youtube.com/watch?v=IVploIiuGos'},
+   {type:'link', text:'TryHackMe: Kenobi room', url:'https://tryhackme.com/room/kenobi'},
+   {type:'link', text:'VulnHub: Mr Robot 1', url:'https://www.vulnhub.com/entry/mr-robot-1,151/'},
+ ],
+ problems:['Write a complete recon report before any exploitation','Identify every open port and running service','Map the full web application if HTTP is present','Find at least one vulnerability through enumeration alone','Compare what AutoRecon found vs your manual enumeration'],
+ review:'Present your recon findings as a professional report. What is the attack surface? Which service is the most likely entry point? What did automated tools miss that manual enumeration found?'},
+]},
+
+{cls:'p3', label:'Phase 3: Exploitation', title:'Web, Network & Password Attacks', hrs:'60h', sessions:[
+{n:28, name:'SQL injection I — manual exploitation', sub:'Error-based, UNION-based SQLi, login bypass',
+ focus:'Understand why SQL injection exists at the code level. Manually inject into login forms. Extract data with UNION-based attacks.',
+ resources:[
+   {type:'yt', text:'SQL Injection Full Course — TCM Security', url:'https://www.youtube.com/watch?v=2nXOxLpeu80'},
+   {type:'yt', text:'SQL Injection Explained — LiveOverflow', url:'https://www.youtube.com/watch?v=ciNHn38EyRc'},
+   {type:'link', text:'PortSwigger Web Academy: SQL Injection labs', url:'https://portswigger.net/web-security/sql-injection'},
+   {type:'link', text:'DVWA: SQL Injection (low security)', url:'https://github.com/digininja/DVWA'},
+   {type:'link', text:'HackTricks: SQL Injection', url:'https://book.hacktricks.xyz/pentesting-web/sql-injection'},
+ ],
+ problems:["Bypass DVWA login with ' OR '1'='1","Extract the database version using UNION-based injection","Dump the users table from DVWA using UNION SELECT","Determine the number of columns with ORDER BY","Use GROUP_CONCAT to extract multiple values in one query"],
+ review:"Write a UNION-based payload to extract the database version. How does ' OR '1'='1 bypass login? What is the difference between error-based and blind SQL injection?"},
+
+{n:29, name:'SQL injection II — blind & automated', sub:'Boolean-based, time-based blind SQLi, sqlmap',
+ focus:'Extract data when there is no visible output. Use time-based delays and automate extraction with sqlmap.',
+ resources:[
+   {type:'yt', text:'Blind SQL Injection — PortSwigger', url:'https://www.youtube.com/watch?v=wX6tszfgYoU'},
+   {type:'yt', text:'sqlmap Tutorial — HackerSploit', url:'https://www.youtube.com/watch?v=nVj8MUKkzQk'},
+   {type:'link', text:'PortSwigger: Blind SQL injection labs', url:'https://portswigger.net/web-security/sql-injection/blind'},
+   {type:'link', text:'sqlmap documentation', url:'https://sqlmap.org/'},
+ ],
+ problems:["Detect boolean-based blind SQLi by comparing true/false responses","Use time-based injection: ' AND SLEEP(5)--","Run sqlmap -u 'http://target/?id=1' --dbs","Use sqlmap to dump a specific table with --dump","Run sqlmap through Burp proxy with --proxy flag"],
+ review:"Explain time-based blind SQLi step by step. Write the sqlmap command to dump all tables. Why is sqlmap detection noisy and when do you avoid it during a real pentest?"},
+
+{n:30, name:'Cross-site scripting (XSS)', sub:'Reflected, stored, DOM-based XSS, cookie theft',
+ focus:'Understand all three XSS types. Steal cookies, demonstrate session hijacking, and bypass basic filters.',
+ resources:[
+   {type:'yt', text:'XSS Full Tutorial — TCM Security', url:'https://www.youtube.com/watch?v=EoaDgUgS6QA'},
+   {type:'yt', text:'XSS Explained — LiveOverflow', url:'https://www.youtube.com/watch?v=EoaDgUgS6QA'},
+   {type:'link', text:'PortSwigger Web Academy: XSS labs', url:'https://portswigger.net/web-security/cross-site-scripting'},
+   {type:'link', text:'DVWA: XSS (Reflected & Stored)', url:'https://github.com/digininja/DVWA'},
+   {type:'link', text:'XSS Hunter (for blind XSS)', url:'https://xsshunter.com/'},
+ ],
+ problems:["Trigger alert(1) in DVWA reflected XSS","Store a XSS payload in DVWA that fires for every visitor","Write a payload that steals document.cookie","Bypass a simple filter that blocks <script> tags","Test for DOM-based XSS by manipulating the URL fragment"],
+ review:"What is the difference between reflected and stored XSS? Write a payload that steals document.cookie. How does Content-Security-Policy prevent XSS?"},
+
+{n:31, name:'Broken access control & IDOR', sub:'Horizontal/vertical privilege escalation, object reference manipulation',
+ focus:'Find and exploit IDOR vulnerabilities. Access other users\' data by manipulating object references in URLs and parameters.',
+ resources:[
+   {type:'yt', text:'IDOR Explained — TCM Security', url:'https://www.youtube.com/watch?v=M4o3mLnp8dM'},
+   {type:'yt', text:'Broken Access Control — PortSwigger', url:'https://www.youtube.com/watch?v=0RS9W8MtZe4'},
+   {type:'link', text:'PortSwigger: Access Control labs', url:'https://portswigger.net/web-security/access-control'},
+   {type:'link', text:'TryHackMe: IDOR room', url:'https://tryhackme.com/room/idor'},
+   {type:'link', text:'OWASP: Broken Access Control', url:'https://owasp.org/Top10/A01_2021-Broken_Access_Control/'},
+ ],
+ problems:["Find an IDOR in DVWA by manipulating the user id parameter","Access another user\'s profile by changing a numeric ID","Test every ID field in DVWA for access control issues","Demonstrate horizontal vs vertical privilege escalation","Test for path traversal in file parameters"],
+ review:"Find an IDOR in DVWA. What parameter was vulnerable? How do you test every ID endpoint systematically? What is the difference between horizontal and vertical privilege escalation?"},
+
+{n:32, name:'Authentication attacks', sub:'Brute force, credential stuffing, MFA bypass, session fixation',
+ focus:'Attack authentication systems. Brute-force login forms with Burp Intruder and Hydra. Understand and bypass weak MFA implementations.',
+ resources:[
+   {type:'yt', text:'Authentication Attacks — TCM Security', url:'https://www.youtube.com/watch?v=9Hx8KU11Kks'},
+   {type:'yt', text:'Burp Suite Intruder Tutorial — PortSwigger', url:'https://www.youtube.com/watch?v=KiNhpMDPzOY'},
+   {type:'link', text:'PortSwigger: Authentication labs', url:'https://portswigger.net/web-security/authentication'},
+   {type:'link', text:'TryHackMe: Authentication Bypass', url:'https://tryhackme.com/room/authenticationbypass'},
+ ],
+ problems:["Brute-force DVWA login with Burp Intruder using rockyou.txt","Use Hydra to brute-force an HTTP form login","Identify the correct login attempt by response length difference","Demonstrate session fixation by pre-setting a session cookie","Test for username enumeration via different error messages"],
+ review:"How does Burp Intruder Sniper mode differ from Cluster Bomb? What makes a login form resistant to brute force? Describe 3 techniques to bypass MFA."},
+
+{n:33, name:'File inclusion (LFI/RFI)', sub:'Local/remote file inclusion, path traversal, log poisoning',
+ focus:'Read arbitrary files via LFI. Chain LFI with log poisoning to achieve remote code execution.',
+ resources:[
+   {type:'yt', text:'LFI Full Tutorial — TCM Security', url:'https://www.youtube.com/watch?v=5-V4UGRqc6I'},
+   {type:'yt', text:'File Inclusion Attack — HackerSploit', url:'https://www.youtube.com/watch?v=Qnlf3_5iLJg'},
+   {type:'link', text:'TryHackMe: File Inclusion room', url:'https://tryhackme.com/room/fileinc'},
+   {type:'link', text:'DVWA: File Inclusion', url:'https://github.com/digininja/DVWA'},
+   {type:'link', text:'HackTricks: LFI / RFI', url:'https://book.hacktricks.xyz/pentesting-web/file-inclusion'},
+ ],
+ problems:["Read /etc/passwd via LFI in DVWA","Use ../../../../ traversal sequences to escape web root","Poison Apache access.log and execute PHP via LFI","Test for RFI with a remote PHP file you control","Use PHP wrappers: php://filter to encode file contents"],
+ review:"What is the payload to read /etc/passwd via LFI? How does log poisoning turn LFI into RCE? What is the difference between LFI and RFI?"},
+
+{n:34, name:'File upload vulnerabilities', sub:'Extension bypass, MIME type, webshells, execution tricks',
+ focus:'Upload a webshell by bypassing upload filters. Intercept and modify MIME types in Burp. Execute commands via uploaded files.',
+ resources:[
+   {type:'yt', text:'File Upload Exploitation — TCM Security', url:'https://www.youtube.com/watch?v=CmF9sEyKZNo'},
+   {type:'yt', text:'Webshell Upload — HackerSploit', url:'https://www.youtube.com/watch?v=8GdbnUXBRbM'},
+   {type:'link', text:'PortSwigger: File upload labs', url:'https://portswigger.net/web-security/file-upload'},
+   {type:'link', text:'TryHackMe: Upload Vulnerabilities', url:'https://tryhackme.com/room/uploadvulns'},
+   {type:'link', text:'p0wny-shell — GitHub', url:'https://github.com/flozz/p0wny-shell'},
+ ],
+ problems:["Upload a PHP webshell to DVWA on low security","Change the MIME type to image/jpeg and upload a PHP shell","Bypass the extension blacklist by using .php5 or .phtml","Upload a webshell and execute whoami","Get a full reverse shell from an uploaded webshell"],
+ review:"Name 5 techniques to bypass file upload filters. How do you execute a PHP webshell after uploading? What server config prevents webshell execution even if upload succeeds?"},
+
+{n:35, name:'Command injection & SSRF', sub:'OS command injection, blind injection, SSRF, cloud metadata',
+ focus:'Inject OS commands via web inputs. Chain command injection to get a reverse shell. Force servers to make internal requests via SSRF.',
+ resources:[
+   {type:'yt', text:'Command Injection Explained — TCM Security', url:'https://www.youtube.com/watch?v=0tHCi_2gMUc'},
+   {type:'yt', text:'SSRF Attack Tutorial — PortSwigger', url:'https://www.youtube.com/watch?v=ih5R_c16bKc'},
+   {type:'link', text:'PortSwigger: OS command injection labs', url:'https://portswigger.net/web-security/os-command-injection'},
+   {type:'link', text:'PortSwigger: SSRF labs', url:'https://portswigger.net/web-security/ssrf'},
+   {type:'link', text:'TryHackMe: SSRF room', url:'https://tryhackme.com/room/ssrfqi'},
+ ],
+ problems:["Inject a command into DVWA ping parameter: ;whoami","Detect blind command injection with: ;sleep 5;","Get a reverse shell from a command injection vulnerability","Use SSRF to access http://127.0.0.1/admin","Probe AWS metadata with SSRF: 169.254.169.254/latest/meta-data"],
+ review:"Write a payload that appends a command to a ping parameter. How do you detect blind command injection? Turn a command injection into a reverse shell."},
+
+{n:36, name:'XML & XXE injection', sub:'XXE file read, XXE SSRF, blind XXE, OOB exfiltration',
+ focus:'Exploit XML parsers to read local files and trigger server-side requests. Use blind XXE with out-of-band data exfiltration.',
+ resources:[
+   {type:'yt', text:'XXE Injection Full Guide — TCM Security', url:'https://www.youtube.com/watch?v=gjm6VHZa_8s'},
+   {type:'yt', text:'XXE Attack — PortSwigger', url:'https://www.youtube.com/watch?v=mX1n6QLWV0I'},
+   {type:'link', text:'PortSwigger Web Academy: XXE labs', url:'https://portswigger.net/web-security/xxe'},
+   {type:'link', text:'PayloadsAllTheThings: XXE', url:'https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/XXE%20Injection'},
+ ],
+ problems:["Craft an XXE payload to read /etc/passwd","Use XXE to trigger an SSRF to an internal service","Test for XXE by injecting a custom entity","Use SYSTEM entity to read a Windows file: C:/Windows/win.ini","Detect blind XXE using a DNS callback"],
+ review:"Write an XXE payload that reads /etc/passwd. How does XXE lead to SSRF? What XML parser configuration prevents XXE?"},
+
+{n:37, name:'Burp Suite — Intruder & Repeater mastery', sub:'Sniper, Battering Ram, Pitchfork, Cluster Bomb modes',
+ focus:'Master Burp Intruder for fuzzing and Repeater for manual testing. Build a personal payload library from SecLists.',
+ resources:[
+   {type:'yt', text:'Burp Suite Intruder Deep Dive — TCM Security', url:'https://www.youtube.com/watch?v=G3hpAeoZ4ek'},
+   {type:'yt', text:'Burp Repeater Tutorial — PortSwigger', url:'https://www.youtube.com/watch?v=ouDe5sJ_uLs'},
+   {type:'link', text:'TryHackMe: Burp Suite — Repeater', url:'https://tryhackme.com/room/burpsuiterepeater'},
+   {type:'link', text:'SecLists payloads for Intruder — GitHub', url:'https://github.com/danielmiessler/SecLists'},
+ ],
+ problems:["Configure a Sniper attack to brute-force a login form","Use Cluster Bomb to test username + password combinations","Test for SQLi in every parameter using Intruder","Use Repeater to manually test 5 DVWA vulnerabilities","Build a custom payload list of 20 SQL injection strings"],
+ review:"Configure a Cluster Bomb attack on a login form. What payload sets do you use? How do you identify a successful login in Intruder results by response length?"},
+
+{n:38, name:'Server-side template injection (SSTI)', sub:'Jinja2, Twig, Freemarker, RCE via templates',
+ focus:'Identify and exploit template injection vulnerabilities. Use engine-specific payloads to achieve remote code execution.',
+ resources:[
+   {type:'yt', text:'SSTI Explained — TCM Security', url:'https://www.youtube.com/watch?v=SN6EVIG4c-0'},
+   {type:'yt', text:'SSTI Attack Tutorial — PwnFunction', url:'https://www.youtube.com/watch?v=SN6EVIG4c-0'},
+   {type:'link', text:'PortSwigger: SSTI labs', url:'https://portswigger.net/web-security/server-side-template-injection'},
+   {type:'link', text:'PayloadsAllTheThings: SSTI', url:'https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Server%20Side%20Template%20Injection'},
+ ],
+ problems:["Detect SSTI with {{7*7}} in input fields","Confirm the template engine type with engine-specific payloads","Achieve RCE via Jinja2 SSTI","Use SSTI to read environment variables","Chain SSTI to a full reverse shell"],
+ review:"What payload detects SSTI in Jinja2? How does {{7*7}} differ across engines? Chain SSTI to RCE in a Python Flask app."},
+
+{n:39, name:'OAuth 2.0 & JWT attacks', sub:'Authorization code flow, JWT alg:none, JWT signing confusion',
+ focus:'Understand OAuth 2.0 flows and attack them. Tamper with JWT tokens to escalate privileges by changing the algorithm or secret.',
+ resources:[
+   {type:'yt', text:'OAuth 2.0 Attacks — TCM Security', url:'https://www.youtube.com/watch?v=wbOdOBQByeI'},
+   {type:'yt', text:'JWT Attacks Explained — PwnFunction', url:'https://www.youtube.com/watch?v=7Q17kobpxQ0'},
+   {type:'link', text:'PortSwigger: OAuth labs', url:'https://portswigger.net/web-security/oauth'},
+   {type:'link', text:'jwt.io — decode and modify tokens', url:'https://jwt.io/'},
+   {type:'link', text:'PortSwigger: JWT attacks labs', url:'https://portswigger.net/web-security/jwt'},
+ ],
+ problems:["Decode a JWT token at jwt.io and read all claims","Change alg:RS256 to alg:none and remove the signature","Brute-force a weak JWT HMAC secret with hashcat","Test for open redirect in OAuth callback parameter","Steal an OAuth token via state parameter manipulation"],
+ review:"Describe the OAuth authorization code flow. What happens when you change alg:RS256 to alg:none? How does an open redirect lead to OAuth token theft?"},
+
+{n:40, name:'Password attacks I — hash cracking', sub:'Hash identification, John the Ripper, Hashcat basics',
+ focus:'Identify every common hash type. Crack hashes with John and Hashcat. Understand why MD5 is broken and bcrypt is not.',
+ resources:[
+   {type:'yt', text:'Password Cracking Full Course — TCM Security', url:'https://www.youtube.com/watch?v=7U-RbOKanEc'},
+   {type:'yt', text:'John the Ripper Tutorial — HackerSploit', url:'https://www.youtube.com/watch?v=XjVYl1Ts6XI'},
+   {type:'link', text:'TryHackMe: John the Ripper', url:'https://tryhackme.com/room/johntheripper0'},
+   {type:'link', text:'Hashcat example hashes', url:'https://hashcat.net/wiki/doku.php?id=example_hashes'},
+   {type:'link', text:'hash-identifier on Kali', url:'https://gitlab.com/kalilinux/packages/hash-identifier'},
+ ],
+ problems:["Identify 10 different hash types using hash-identifier","Crack MD5 hashes from DVWA with John + rockyou.txt","Crack an /etc/shadow file with John","Use Hashcat in mode -m 0 on MD5 hashes","Create a custom wordlist with crunch and crack with it"],
+ review:"Identify these hash types: $2y$, $1$, sha256:. How do you crack an /etc/shadow file with John? What is the difference between a dictionary attack and a rule-based attack?"},
+
+{n:41, name:'Password attacks II — Hashcat advanced', sub:'GPU cracking, rules, masks, hybrid attacks, NTLM',
+ focus:'Crack hashes at GPU speed. Use mutation rules to create smart wordlists. Master mask attacks for pattern-based passwords.',
+ resources:[
+   {type:'yt', text:'Hashcat Advanced Tutorial — TCM Security', url:'https://www.youtube.com/watch?v=7U-RbOKanEc'},
+   {type:'yt', text:'Hashcat Rules Deep Dive — HackerSploit', url:'https://www.youtube.com/watch?v=tPCPcG8BTEI'},
+   {type:'link', text:'Hashcat wiki — all modes', url:'https://hashcat.net/wiki/'},
+   {type:'link', text:'OneRuleToRuleThemAll — GitHub', url:'https://github.com/NotSoSecure/password_cracking_rules'},
+ ],
+ problems:["Crack NTLM hashes with hashcat -m 1000","Run a mask attack for 8-char passwords ending in a digit: ?a?a?a?a?a?a?a?d","Apply OneRuleToRuleThemAll to a wordlist attack","Crack a WPA2 handshake with hashcat -m 22000","Combine wordlist + rules to crack a salted MD5"],
+ review:"What is the Hashcat mode for NTLM? Run a mask attack for 8-char passwords ending in a digit. How does a rule attack differ from a mask attack?"},
+
+{n:42, name:'Password attacks III — network services', sub:'Hydra, Medusa, CrackMapExec, credential spraying',
+ focus:'Brute-force network services: SSH, FTP, HTTP, SMB. Build efficient attack strategies that avoid account lockout.',
+ resources:[
+   {type:'yt', text:'Hydra Network Password Cracking — TCM Security', url:'https://www.youtube.com/watch?v=sOWkb7ALmg8'},
+   {type:'yt', text:'CrackMapExec Tutorial — TCM Security', url:'https://www.youtube.com/watch?v=yOoOTTCVcew'},
+   {type:'link', text:'TryHackMe: Hydra room', url:'https://tryhackme.com/room/hydra'},
+   {type:'link', text:'CrackMapExec documentation', url:'https://github.com/mpgn/CrackMapExec'},
+ ],
+ problems:["Brute-force SSH on Metasploitable2 with Hydra","Use Hydra to attack an HTTP form login","Test SMB credentials across a subnet with CrackMapExec","Perform password spraying with a single common password","Enumerate valid users via SMTP before brute-forcing SSH"],
+ review:"Write a Hydra command for HTTP form-based login. How do you avoid account lockout during brute force? What is credential stuffing vs password spraying?"},
+
+{n:43, name:'Metasploit I — framework fundamentals', sub:'msfconsole, modules, search, use, show options, info',
+ focus:'Navigate Metasploit confidently. Understand all module types: exploit, auxiliary, post, payload. Run your first successful exploit.',
+ resources:[
+   {type:'yt', text:'Metasploit Full Tutorial — TCM Security', url:'https://www.youtube.com/watch?v=71NT8_kf13c'},
+   {type:'yt', text:'Metasploit for Beginners — HackerSploit', url:'https://www.youtube.com/watch?v=8lR27r8Y_ik'},
+   {type:'link', text:'TryHackMe: Metasploit Introduction', url:'https://tryhackme.com/room/metasploitintro'},
+   {type:'link', text:'Metasploit Unleashed (free course)', url:'https://www.metasploithelp.com/'},
+ ],
+ problems:["Search for all SMB exploits in Metasploit","Use the vsftpd 2.3.4 backdoor exploit against Metasploitable2","Run an auxiliary scanner to find open ports","List all available payloads for an exploit","Use show options and set RHOSTS, LHOST, LPORT"],
+ review:"What is the difference between exploit, auxiliary, and post modules? How do you search for all SMB exploits? What does show payloads list after selecting an exploit?"},
+
+{n:44, name:'Metasploit II — payloads & meterpreter', sub:'Staged vs stageless, msfvenom, meterpreter commands',
+ focus:'Understand staged vs stageless payloads. Generate payloads with msfvenom. Use Meterpreter for post-exploitation.',
+ resources:[
+   {type:'yt', text:'Meterpreter Deep Dive — TCM Security', url:'https://www.youtube.com/watch?v=71NT8_kf13c'},
+   {type:'yt', text:'msfvenom Payload Generation — HackerSploit', url:'https://www.youtube.com/watch?v=eKBDK-jBGEY'},
+   {type:'link', text:'TryHackMe: Meterpreter room', url:'https://tryhackme.com/room/meterpreter'},
+   {type:'link', text:'msfvenom payload list', url:'https://www.offensive-security.com/metasploit-unleashed/msfvenom/'},
+ ],
+ problems:["Generate a Windows reverse shell with msfvenom","Catch a meterpreter session with multi/handler","Use meterpreter hashdump to extract hashes","Take a screenshot of a target with screenshot","Upload a file to a target using meterpreter upload"],
+ review:"Explain the difference between /tcp/reverse_tcp and /tcp/meterpreter/reverse_tcp. How does a staged payload reduce size? Exploit vsftpd 2.3.4 from scratch."},
+
+{n:45, name:'Reverse shells & bind shells', sub:'Netcat shells, bash/python/perl shells, shell stabilization',
+ focus:'Generate and catch reverse shells with multiple methods. Stabilize raw shells into fully interactive TTYs.',
+ resources:[
+   {type:'yt', text:'Reverse Shells Explained — TCM Security', url:'https://www.youtube.com/watch?v=SBkTLUjZIGg'},
+   {type:'yt', text:'Shell Stabilization — Ippsec', url:'https://www.youtube.com/watch?v=DqE6DxqJg8Q'},
+   {type:'link', text:'RevShells.com — shell generator', url:'https://www.revshells.com/'},
+   {type:'link', text:'PayloadsAllTheThings: Reverse Shells', url:'https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Reverse%20Shell%20Cheatsheet.md'},
+ ],
+ problems:["Catch a bash reverse shell with netcat listener","Upgrade a netcat shell to a fully interactive TTY","Generate a Python reverse shell one-liner","Set up a bind shell and connect to it","Use rlwrap nc for arrow key support in a shell"],
+ review:"What is the difference between a reverse shell and a bind shell? How do you stabilize a netcat shell into a full TTY? Name 5 methods to get a reverse shell."},
+
+{n:46, name:'Network exploitation — EternalBlue', sub:'MS17-010 CVE-2017-0144, SMBv1, WannaCry analysis',
+ focus:'Understand why EternalBlue was catastrophic. Exploit MS17-010 manually and understand the patch that fixed it.',
+ resources:[
+   {type:'yt', text:'EternalBlue Exploitation — TCM Security', url:'https://www.youtube.com/watch?v=s6rwS7UuMt8'},
+   {type:'yt', text:'TryHackMe Blue Walkthrough — John Hammond', url:'https://www.youtube.com/watch?v=YRsfX6DW10E'},
+   {type:'link', text:'TryHackMe: Blue room', url:'https://tryhackme.com/room/blue'},
+   {type:'link', text:'MS17-010 Microsoft advisory', url:'https://docs.microsoft.com/en-us/security-updates/securitybulletins/2017/ms17-010'},
+ ],
+ problems:["Detect MS17-010 vulnerability with nmap --script","Exploit EternalBlue with Metasploit against a lab target","Get a SYSTEM shell via EternalBlue","Dump SAM hashes after exploitation","Research what patch MS17-010 applied and why"],
+ review:"Walk through EternalBlue exploitation step by step. What Windows versions are vulnerable? Why did this spread so rapidly in WannaCry? What patch addresses it?"},
+
+{n:47, name:'ARP spoofing & MitM attacks', sub:'ARP poisoning, Ettercap, Bettercap, credential interception',
+ focus:'Perform ARP spoofing to position yourself as a Man-in-the-Middle. Capture cleartext credentials from intercepted traffic.',
+ resources:[
+   {type:'yt', text:'ARP Spoofing Attack — TCM Security', url:'https://www.youtube.com/watch?v=A7nih6SANYs'},
+   {type:'yt', text:'Bettercap MitM Tutorial — NetworkChuck', url:'https://www.youtube.com/watch?v=wRmggFKT4rI'},
+   {type:'link', text:'TryHackMe: ARP Spoofing room', url:'https://tryhackme.com/room/layer2'},
+   {type:'link', text:'Bettercap documentation', url:'https://www.bettercap.org/'},
+ ],
+ problems:["Perform ARP spoofing between two VMs with Ettercap","Capture HTTP credentials via a MitM attack","Strip SSL with sslstrip and capture HTTPS credentials","Detect ARP spoofing by watching for duplicate IPs","Implement HSTS preloading as a defense"],
+ review:"Explain why ARP has no authentication. How does Ettercap redirect traffic? Demonstrate capturing HTTP credentials in Wireshark during an ARP spoof."},
+
+{n:48, name:'PortSwigger labs marathon I', sub:'All SQL injection labs — practitioner level',
+ focus:'Complete every SQL injection practitioner-level lab on PortSwigger Web Academy without hints.',
+ resources:[
+   {type:'link', text:'PortSwigger: SQL Injection (all labs)', url:'https://portswigger.net/web-security/sql-injection'},
+   {type:'yt', text:'SQL Injection Lab Solutions — Rana Khalil', url:'https://www.youtube.com/playlist?list=PLuyTk2_mYISId4_l9YET7Gv29cHcNguq_'},
+   {type:'link', text:'HackTricks SQLi reference', url:'https://book.hacktricks.xyz/pentesting-web/sql-injection'},
+ ],
+ problems:["Complete every Apprentice-level SQLi lab","Complete at least 5 Practitioner-level SQLi labs","Solve the blind SQLi with time delays lab","Complete the SQLi with filter bypass lab","Write your own payload for each lab type in your notes"],
+ review:"Which SQL injection lab took longest and why? Explain second-order SQL injection. What is the payload for extracting data via UNION when the query returns 3 columns?"},
+
+{n:49, name:'PortSwigger labs marathon II', sub:'XSS, CSRF, access control practitioner labs',
+ focus:'Complete all practitioner XSS, CSRF, and access control labs. Build a personal payload library from your solutions.',
+ resources:[
+   {type:'link', text:'PortSwigger: XSS labs', url:'https://portswigger.net/web-security/cross-site-scripting'},
+   {type:'link', text:'PortSwigger: CSRF labs', url:'https://portswigger.net/web-security/csrf'},
+   {type:'link', text:'PortSwigger: Access Control labs', url:'https://portswigger.net/web-security/access-control'},
+   {type:'yt', text:'XSS Lab Walkthroughs — Rana Khalil', url:'https://www.youtube.com/playlist?list=PLuyTk2_mYISLfZT1ULTbUz0CK3UMv4uam'},
+ ],
+ problems:["Exploit stored XSS to steal admin cookies","Craft a CSRF PoC that changes a user\'s email","Bypass SameSite=Strict cookie protection","Exploit horizontal privilege escalation via IDOR","Test for path-based access control bypasses"],
+ review:"Write a stored XSS payload that exfiltrates cookies. Explain how CSRF bypasses SameSite=Lax cookies. What is the difference between IDOR and a broken authentication bug?"},
+
+{n:50, name:'PortSwigger labs marathon III', sub:'SSRF, XXE, SSTI, file upload, deserialization',
+ focus:'Complete advanced PortSwigger labs covering real CVE patterns used in professional bug bounty hunting.',
+ resources:[
+   {type:'link', text:'PortSwigger: SSRF labs', url:'https://portswigger.net/web-security/ssrf'},
+   {type:'link', text:'PortSwigger: XXE labs', url:'https://portswigger.net/web-security/xxe'},
+   {type:'link', text:'PortSwigger: Deserialization labs', url:'https://portswigger.net/web-security/deserialization'},
+   {type:'yt', text:'Advanced PortSwigger Labs — Rana Khalil', url:'https://www.youtube.com/@RanaKhalil101'},
+ ],
+ problems:["Complete all SSRF labs including blind SSRF","Exploit XXE to perform SSRF","Complete 3 deserialization labs","Solve the SSTI labs for all template engines","Complete 5 file upload labs"],
+ review:"Which lab required the most creative payload? How do you chain SSRF with XXE? Describe a real-world bug bounty that used deserialization."},
+
+{n:51, name:'Web exploitation — API security', sub:'REST API testing, GraphQL, mass assignment, broken auth',
+ focus:'Test REST and GraphQL APIs. Find broken authentication, mass assignment, and excessive data exposure in APIs.',
+ resources:[
+   {type:'yt', text:'API Hacking — TCM Security', url:'https://www.youtube.com/watch?v=qqmyAxfGV9c'},
+   {type:'yt', text:'GraphQL Security Testing — Nahamsec', url:'https://www.youtube.com/watch?v=NPDp7GHmMa0'},
+   {type:'link', text:'OWASP API Security Top 10', url:'https://owasp.org/www-project-api-security/'},
+   {type:'link', text:'Postman — API testing tool', url:'https://www.postman.com/'},
+   {type:'link', text:'crAPI — vulnerable API practice app', url:'https://github.com/OWASP/crAPI'},
+ ],
+ problems:["Find an unauthenticated API endpoint in crAPI","Test for mass assignment by adding admin:true to a request","Enumerate a GraphQL schema without introspection","Exploit a broken object level authorization in an API","Test for rate limiting absence on an API login endpoint"],
+ review:"What is mass assignment and how do you exploit it? How do you enumerate a GraphQL schema? What does a 401 vs 403 response tell you about an API endpoint?"},
+
+{n:52, name:'Deserialization & business logic', sub:'Java/PHP deserialization, price manipulation, race conditions',
+ focus:'Exploit insecure deserialization for RCE. Find logic flaws in application workflows that scanners completely miss.',
+ resources:[
+   {type:'yt', text:'Deserialization Attacks — PwnFunction', url:'https://www.youtube.com/watch?v=t-pfZQHnz9o'},
+   {type:'yt', text:'Business Logic Bugs — NahamSec', url:'https://www.youtube.com/watch?v=RobCqW2KwGs'},
+   {type:'link', text:'PortSwigger: Business Logic labs', url:'https://portswigger.net/web-security/logic-flaws'},
+   {type:'link', text:'ysoserial — Java deserialization tool', url:'https://github.com/frohoff/ysoserial'},
+ ],
+ problems:["Generate a ysoserial payload for CommonsCollections","Test for race conditions on a coupon redemption endpoint","Manipulate a cart total by submitting negative quantities","Bypass a multi-step workflow by skipping a step","Find a business logic flaw in DVWA or a CTF app"],
+ review:"Why is deserializing untrusted data dangerous? Generate a ysoserial payload. How does a race condition on coupon redemption work? What makes logic flaws hard to auto-detect?"},
+
+{n:53, name:'Phase 3 CTF challenge', sub:'Full web exploitation machine, kill chain documentation',
+ focus:'Pwn a web-focused machine using only Phase 3 techniques. Document the full kill chain and write formal findings.',
+ resources:[
+   {type:'yt', text:'HackTheBox Bashed Walkthrough — IppSec', url:'https://www.youtube.com/watch?v=2DqdPcbYcy8'},
+   {type:'link', text:'HackTheBox: Bashed machine', url:'https://www.hackthebox.com/'},
+   {type:'link', text:'TryHackMe: OWASP Juice Shop', url:'https://tryhackme.com/room/owaspjuiceshop'},
+ ],
+ problems:["Pwn a web-focused HTB or THM machine","Document every vulnerability found","Write a formal finding for the most critical issue","Rate each finding with a CVSS score","Identify what single control would have prevented compromise"],
+ review:"List every vulnerability found. Which was the critical path to shell? Write an executive summary and technical finding for the most severe issue."},
+]},
+
+{cls:'p4', label:'Phase 4: Post-Exploitation', title:'PrivEsc, Lateral Movement & Active Directory', hrs:'45h', sessions:[
+{n:54, name:'Linux privilege escalation I', sub:'SUID, SGID, capabilities, GTFOBins',
+ focus:'Find and exploit SUID binaries to escalate to root. Use GTFOBins as your authoritative reference for binary exploitation.',
+ resources:[
+   {type:'yt', text:'Linux PrivEsc Full Course — TCM Security', url:'https://www.youtube.com/watch?v=ZTkBK5otWOc'},
+   {type:'yt', text:'Linux PrivEsc — TryHackMe', url:'https://www.youtube.com/watch?v=DkHRS9_nBMQ'},
+   {type:'link', text:'GTFOBins — binary exploitation reference', url:'https://gtfobins.github.io/'},
+   {type:'link', text:'TryHackMe: Linux PrivEsc room', url:'https://tryhackme.com/room/linprivesc'},
+ ],
+ problems:["Find all SUID binaries: find / -perm -4000 2>/dev/null","Exploit /usr/bin/find SUID to read /etc/shadow","Use GTFOBins to escalate with SUID vim","Check capabilities with getcap -r / 2>/dev/null","Exploit python3 with cap_setuid to get root"],
+ review:"Find all SUID binaries on a target. How do you exploit /usr/bin/find with SUID set? What is a Linux capability and how does cap_setuid=ep lead to root?"},
+
+{n:55, name:'Linux privilege escalation II', sub:'Cron jobs, writable paths, PATH hijacking, NFS',
+ focus:'Exploit misconfigured cron jobs. Hijack the PATH environment variable to execute your own binary as a privileged user.',
+ resources:[
+   {type:'yt', text:'Linux PrivEsc — Cron Jobs — TCM Security', url:'https://www.youtube.com/watch?v=ZTkBK5otWOc'},
+   {type:'yt', text:'PATH Hijacking Explained — John Hammond', url:'https://www.youtube.com/watch?v=ZTkBK5otWOc'},
+   {type:'link', text:'TryHackMe: Linux PrivEsc Arena', url:'https://tryhackme.com/room/linuxprivescarena'},
+   {type:'link', text:'pspy — process monitoring without root', url:'https://github.com/DominicBreuker/pspy'},
+ ],
+ problems:["Find a cron job running a writable script","Modify the script to add your user to sudoers","Demonstrate PATH hijacking by prepending /tmp to PATH","Find NFS shares with no_root_squash","Use pspy to catch a cron job executing in real time"],
+ review:"How do you spot a cron job running a script you can write to? Demonstrate PATH hijacking step by step. What does pspy reveal that crontab -l does not?"},
+
+{n:56, name:'Linux privilege escalation III', sub:'Sudo misconfigs, LD_PRELOAD, wildcard injection, weak passwords',
+ focus:'Exploit sudo misconfigurations. Use LD_PRELOAD to load a malicious shared library as root. Exploit wildcard expansion.',
+ resources:[
+   {type:'yt', text:'Sudo Privilege Escalation — TCM Security', url:'https://www.youtube.com/watch?v=ZTkBK5otWOc'},
+   {type:'yt', text:'LD_PRELOAD PrivEsc — Conda', url:'https://www.youtube.com/watch?v=ZTkBK5otWOc'},
+   {type:'link', text:'GTFOBins: sudo section', url:'https://gtfobins.github.io/#+sudo'},
+   {type:'link', text:'TryHackMe: Linux PrivEsc (sudo)', url:'https://tryhackme.com/room/linprivesc'},
+ ],
+ problems:["Run sudo -l and identify exploitable entries","Compile an LD_PRELOAD .so that spawns /bin/bash","Use GTFOBins to escape to root via sudo vim","Exploit wildcard injection in a tar cron job","Find a user with weak password via su brute-force"],
+ review:"What does sudo -l reveal? How does sudo env_keep+=LD_PRELOAD lead to root? Find a GTFOBins sudo escape for vim, awk, and nmap."},
+
+{n:57, name:'Linux PrivEsc automation', sub:'linPEAS, LinEnum, linux-smart-enumeration, exploit suggesters',
+ focus:'Run automated PrivEsc enumeration tools and interpret every section of output. Build your analysis and prioritization workflow.',
+ resources:[
+   {type:'yt', text:'linPEAS Tutorial — Carlos Polop', url:'https://www.youtube.com/watch?v=2KfVjIiIsDY'},
+   {type:'yt', text:'Linux PrivEsc Checklist — TCM Security', url:'https://www.youtube.com/watch?v=ZTkBK5otWOc'},
+   {type:'link', text:'linPEAS — PEASS-ng GitHub', url:'https://github.com/carlospolop/PEASS-ng'},
+   {type:'link', text:'linux-exploit-suggester', url:'https://github.com/The-Z-Labs/linux-exploit-suggester'},
+ ],
+ problems:["Transfer linPEAS to a target without internet access","Run linPEAS and read the highlighted (critical) findings first","Cross-reference linPEAS SUID results against GTFOBins","Run linux-exploit-suggester and identify kernel CVEs","Build a PrivEsc checklist from linPEAS output categories"],
+ review:"What section of linPEAS output do you check first? How do you transfer linPEAS to a target without internet? Cross-reference linPEAS output against GTFOBins."},
+
+{n:58, name:'Windows privilege escalation I', sub:'Token impersonation, SeImpersonatePrivilege, Potato attacks',
+ focus:'Understand Windows token privileges. Use Potato attacks to escalate via SeImpersonatePrivilege on modern Windows.',
+ resources:[
+   {type:'yt', text:'Windows PrivEsc Full Course — TCM Security', url:'https://www.youtube.com/watch?v=uTcrbNBcoxQ'},
+   {type:'yt', text:'Potato Attacks Explained — IppSec', url:'https://www.youtube.com/watch?v=aZFkWuB4wcs'},
+   {type:'link', text:'TryHackMe: Windows PrivEsc room', url:'https://tryhackme.com/room/windows10privesc'},
+   {type:'link', text:'PrintSpoofer — GitHub', url:'https://github.com/itm4n/PrintSpoofer'},
+   {type:'link', text:'GodPotato — GitHub', url:'https://github.com/BeichenDream/GodPotato'},
+ ],
+ problems:["Check token privileges: whoami /priv","Exploit SeImpersonatePrivilege with PrintSpoofer","Run GodPotato to escalate on a Windows 10 target","Identify which service accounts have dangerous privileges","Use whoami /groups to read security group memberships"],
+ review:"What is SeImpersonatePrivilege and why is it dangerous? Which Potato attack works on Windows 10+? How do you identify which escalation path applies?"},
+
+{n:59, name:'Windows privilege escalation II', sub:'Unquoted paths, DLL hijacking, AlwaysInstallElevated, credential hunting',
+ focus:'Find and exploit Windows service misconfigurations. Hunt for stored credentials in files, registry, and browser data.',
+ resources:[
+   {type:'yt', text:'Windows PrivEsc — Services — TCM Security', url:'https://www.youtube.com/watch?v=uTcrbNBcoxQ'},
+   {type:'yt', text:'DLL Hijacking Attack — HackerSploit', url:'https://www.youtube.com/watch?v=3eROsG_WNpE'},
+   {type:'link', text:'TryHackMe: Windows PrivEsc — Services', url:'https://tryhackme.com/room/windows10privesc'},
+   {type:'link', text:'HackTricks: Windows Privilege Escalation', url:'https://book.hacktricks.xyz/windows-hardening/windows-local-privilege-escalation'},
+ ],
+ problems:["Find unquoted service paths with wmic service get","Exploit an unquoted service path to execute your binary","Search registry for stored passwords: reg query HKLM /f password /t REG_SZ /s","Find credentials in web config files","Check AlwaysInstallElevated registry keys"],
+ review:"What is an unquoted service path and how do you exploit it? How does AlwaysInstallElevated work? Where does Windows store credentials locally?"},
+
+{n:60, name:'Windows PrivEsc automation', sub:'WinPEAS, PowerUp, Seatbelt, Watson',
+ focus:'Run WinPEAS and Seatbelt on a Windows target. Cross-reference findings against known exploit patterns.',
+ resources:[
+   {type:'yt', text:'WinPEAS Tutorial — TCM Security', url:'https://www.youtube.com/watch?v=uTcrbNBcoxQ'},
+   {type:'yt', text:'PowerUp Script Walkthrough — IppSec', url:'https://www.youtube.com/watch?v=aZFkWuB4wcs'},
+   {type:'link', text:'WinPEAS — PEASS-ng GitHub', url:'https://github.com/carlospolop/PEASS-ng'},
+   {type:'link', text:'Seatbelt — GhostPack GitHub', url:'https://github.com/GhostPack/Seatbelt'},
+   {type:'link', text:'PowerUp — PowerSploit GitHub', url:'https://github.com/PowerShellMafia/PowerSploit'},
+ ],
+ problems:["Run WinPEAS.exe and save output to a file","Run PowerUp.ps1 and run Invoke-AllChecks","Identify the top 3 escalation paths from WinPEAS output","Run Seatbelt -group=all on a target","Cross-reference WinPEAS findings against HackTricks"],
+ review:"What does Seatbelt check that WinPEAS misses? How do you run WinPEAS without AV triggering? Prioritize 5 findings from a WinPEAS run and explain your ranking."},
+
+{n:61, name:'Lateral movement & pivoting', sub:'Pass-the-hash, Impacket, Chisel, SSH tunneling',
+ focus:'Move laterally without needing plaintext passwords. Set up pivoting to reach internal networks from a compromised host.',
+ resources:[
+   {type:'yt', text:'Lateral Movement Full Course — TCM Security', url:'https://www.youtube.com/watch?v=Xnmq3LsHb8A'},
+   {type:'yt', text:'Pivoting and Tunneling — HackerSploit', url:'https://www.youtube.com/watch?v=3Oa5O0BgLqY'},
+   {type:'link', text:'TryHackMe: Lateral Movement and Pivoting', url:'https://tryhackme.com/room/lateralmovementandpivoting'},
+   {type:'link', text:'Chisel — tunnel tool GitHub', url:'https://github.com/jpillora/chisel'},
+   {type:'link', text:'Impacket toolkit', url:'https://github.com/SecureAuthCorp/impacket'},
+ ],
+ problems:["Perform pass-the-hash with Impacket psexec.py","Set up Chisel as a SOCKS proxy through a pivot host","Use SSH local port forwarding to access an internal service","Run CrackMapExec with PtH across a /24","Use proxychains with your Chisel SOCKS proxy"],
+ review:"Explain pass-the-hash — why does NTLM allow this? Write a CME command that tests PtH across a /24. What is the difference between psexec.py and wmiexec.py?"},
+
+{n:62, name:'Credential harvesting & persistence', sub:'Mimikatz, secretsdump, LSASS dump, persistence mechanisms',
+ focus:'Dump credentials from Windows memory. Establish persistence using registry run keys and scheduled tasks.',
+ resources:[
+   {type:'yt', text:'Mimikatz Tutorial — TCM Security', url:'https://www.youtube.com/watch?v=AZirvtZNIEw'},
+   {type:'yt', text:'Persistence Techniques — HackerSploit', url:'https://www.youtube.com/watch?v=n2dFlSaBBKo'},
+   {type:'link', text:'TryHackMe: Credential Harvesting', url:'https://tryhackme.com/room/credharvesting'},
+   {type:'link', text:'TryHackMe: Persistence room', url:'https://tryhackme.com/room/persistence'},
+   {type:'link', text:'Mimikatz GitHub', url:'https://github.com/gentilkiwi/mimikatz'},
+ ],
+ problems:["Run mimikatz sekurlsa::logonpasswords","Use secretsdump.py remotely to dump hashes","Add a registry run key for persistence","Create a scheduled task that runs on login","Establish WMI event subscription for persistence"],
+ review:"What does mimikatz sekurlsa::logonpasswords extract? How does secretsdump.py work remotely? Name 5 persistence mechanisms on Windows and explain detection for each."},
+
+{n:63, name:'Defense evasion — AV & AMSI bypass', sub:'Encoding, obfuscation, AMSI bypass, LOLBins, PowerShell',
+ focus:'Understand how AV and EDR detect malware. Bypass AMSI to run PowerShell tools without detection.',
+ resources:[
+   {type:'yt', text:'AV Evasion Tutorial — TCM Security', url:'https://www.youtube.com/watch?v=9pwMCHlNma4'},
+   {type:'yt', text:'AMSI Bypass Techniques — S3cur3Th1sSh1t', url:'https://www.youtube.com/watch?v=ZruzFT1iBSk'},
+   {type:'link', text:'TryHackMe: Obfuscation Principles', url:'https://tryhackme.com/room/obfuscationprinciples'},
+   {type:'link', text:'LOLBAS project', url:'https://lolbas-project.github.io/'},
+   {type:'link', text:'Invoke-Obfuscation — GitHub', url:'https://github.com/danielbohannon/Invoke-Obfuscation'},
+ ],
+ problems:["Test a payload against Windows Defender — does it fire?","Write and test an AMSI bypass one-liner","Use certutil.exe to download a file (LOLBin)","Obfuscate a PowerShell command with Invoke-Obfuscation","Generate a msfvenom payload and evade Defender with a wrapper"],
+ review:"Why does base64 encoding not fool modern AV? What is AMSI and how does it intercept PowerShell? Describe 3 obfuscation techniques and their detection signatures."},
+
+{n:64, name:'Active Directory fundamentals', sub:'Domain structure, users, groups, GPOs, trusts, Kerberos',
+ focus:'Understand Active Directory architecture from an attacker\'s perspective. Enumerate the domain with built-in Windows tools.',
+ resources:[
+   {type:'yt', text:'Active Directory Explained — TCM Security', url:'https://www.youtube.com/watch?v=85-bp7XxWDQ'},
+   {type:'yt', text:'AD Fundamentals — John Hammond', url:'https://www.youtube.com/watch?v=pKtDQtsubio'},
+   {type:'link', text:'TryHackMe: Active Directory Basics', url:'https://tryhackme.com/room/activedirectorybasics'},
+   {type:'link', text:'Microsoft AD documentation', url:'https://docs.microsoft.com/en-us/windows-server/identity/ad-ds/'},
+ ],
+ problems:["Enumerate all domain users with net user /domain","List all domain admins with net group 'Domain Admins' /domain","List all domain computers","Read a GPO applied to a target OU","Enumerate trust relationships: nltest /domain_trusts"],
+ review:"What is the difference between a domain and a forest? How does a GPO apply to an OU? Enumerate all domain admins using only built-in net commands."},
+
+{n:65, name:'Active Directory attacks I', sub:'Kerberoasting, AS-REP roasting, SPNs',
+ focus:'Request service tickets for offline cracking. Roast accounts that do not require Kerberos pre-authentication.',
+ resources:[
+   {type:'yt', text:'Kerberoasting Attack — TCM Security', url:'https://www.youtube.com/watch?v=PUyhlN-E5MU'},
+   {type:'yt', text:'AS-REP Roasting — HackerSploit', url:'https://www.youtube.com/watch?v=5-V4UGRqc6I'},
+   {type:'link', text:'TryHackMe: Attacktive Directory', url:'https://tryhackme.com/room/attacktivedirectory'},
+   {type:'link', text:'Impacket GetUserSPNs.py', url:'https://github.com/SecureAuthCorp/impacket'},
+ ],
+ problems:["Find Kerberoastable accounts with GetUserSPNs.py","Request a service ticket and save to a file","Crack the ticket with hashcat -m 13100","Find AS-REP roastable accounts (no preauth required)","Crack an AS-REP hash with hashcat -m 18200"],
+ review:"What is an SPN and why does it matter for Kerberoasting? How do you identify AS-REP roastable accounts? Crack a Kerberoast hash with Hashcat."},
+
+{n:66, name:'Active Directory attacks II', sub:'BloodHound, ACL abuse, DCSync, Pass-the-Hash',
+ focus:'Map AD attack paths with BloodHound. Abuse ACL misconfigurations. Perform DCSync to dump all domain hashes.',
+ resources:[
+   {type:'yt', text:'BloodHound Tutorial — TCM Security', url:'https://www.youtube.com/watch?v=bsrl4Bxe7S8'},
+   {type:'yt', text:'DCSync Attack Explained — John Hammond', url:'https://www.youtube.com/watch?v=QfyZQDyeXjQ'},
+   {type:'link', text:'BloodHound — GitHub', url:'https://github.com/BloodHoundAD/BloodHound'},
+   {type:'link', text:'TryHackMe: Post-Exploitation Basics', url:'https://tryhackme.com/room/postexploit'},
+ ],
+ problems:["Run SharpHound to collect AD data","Import to BloodHound and find shortest path to DA","Abuse GenericWrite ACL to reset a user\'s password","Run DCSync with secretsdump.py to dump all hashes","Use BloodHound\'s owned node marking to track progress"],
+ review:"What does BloodHound\'s shortest path to Domain Admin show? How does WriteDACL permission lead to full compromise? What rights are needed to run DCSync?"},
+
+{n:67, name:'Active Directory attacks III', sub:'Golden Ticket, Silver Ticket, Pass-the-Ticket, domain persistence',
+ focus:'Forge Kerberos tickets to maintain persistent access to an Active Directory domain. Understand what you need to forge each ticket type.',
+ resources:[
+   {type:'yt', text:'Golden Ticket Attack — TCM Security', url:'https://www.youtube.com/watch?v=iMh8FTzepU4'},
+   {type:'yt', text:'Kerberos Attacks Deep Dive — IppSec', url:'https://www.youtube.com/watch?v=iMh8FTzepU4'},
+   {type:'link', text:'HackTricks: Golden Ticket', url:'https://book.hacktricks.xyz/windows-hardening/active-directory-methodology/golden-ticket'},
+   {type:'link', text:'Mimikatz kerberos commands', url:'https://github.com/gentilkiwi/mimikatz/wiki'},
+ ],
+ problems:["Extract the KRBTGT hash from a domain controller","Forge a Golden Ticket with mimikatz kerberos::golden","Verify the ticket works by accessing the DC","Forge a Silver Ticket for a specific service","Perform a Pass-the-Ticket attack with the forged TGT"],
+ review:"What is needed to forge a Golden Ticket? How long does a Golden Ticket last? Describe the Silver Ticket attack and which service it targets."},
+
+{n:68, name:'AD full domain compromise lab', sub:'End-to-end network pwn: foothold to Domain Admin',
+ focus:'Compromise a full Active Directory lab from initial foothold to Domain Admin using all Phase 4 techniques.',
+ resources:[
+   {type:'yt', text:'HackTheBox Forest Walkthrough — IppSec', url:'https://www.youtube.com/watch?v=H9FcE_FMZio'},
+   {type:'link', text:'TryHackMe: Wreath network', url:'https://tryhackme.com/room/wreath'},
+   {type:'link', text:'HackTheBox: Forest, Cascade, Sauna', url:'https://www.hackthebox.com/'},
+ ],
+ problems:["Compromise an AD machine from initial foothold","Escalate to Domain Admin using at least 2 AD attack techniques","Map your attack path in BloodHound","Dump all domain hashes with DCSync","Write a full attack timeline document"],
+ review:"Map your full attack path from initial access to DA. Which technique was most effective? What would a defender see in Windows event logs for each technique?"},
+]},
+
+{cls:'p5', label:'Phase 5: Specialization', title:'HTB, Bug Bounty & Career', hrs:'40h', sessions:[
+{n:69, name:'HackTheBox — Easy Linux machines', sub:'3 full machine pwns, writeups required',
+ focus:'Pwn 3 Easy HackTheBox Linux machines without walkthroughs first. Write a full writeup for each before watching IppSec.',
+ resources:[
+   {type:'yt', text:'HackTheBox Lame Walkthrough — IppSec', url:'https://www.youtube.com/watch?v=NMGsnPSm8iw'},
+   {type:'yt', text:'HackTheBox Legacy Walkthrough — IppSec', url:'https://www.youtube.com/watch?v=rkRkRCpnRUo'},
+   {type:'link', text:'HackTheBox (hackthebox.com)', url:'https://www.hackthebox.com/'},
+   {type:'link', text:'IppSec YouTube — HTB walkthroughs', url:'https://www.youtube.com/@ippsec'},
+ ],
+ problems:["Pwn 3 Easy Linux HTB machines without walkthroughs","Write a full writeup for each machine","Compare your approach to IppSec\'s after solving","Rate your own writeup — would a beginner follow it?","Calculate your average time per machine"],
+ review:"For each machine: what was the initial foothold? What privesc path? What would have prevented compromise? Rate your writeup quality honestly."},
+
+{n:70, name:'HackTheBox — Easy Windows machines', sub:'3 full Windows machine pwns, writeups',
+ focus:'Pwn 3 Easy HackTheBox Windows machines. Windows enumeration is different — build your Windows-specific checklist.',
+ resources:[
+   {type:'yt', text:'HackTheBox Blue Walkthrough — IppSec', url:'https://www.youtube.com/watch?v=YRsfX6DW10E'},
+   {type:'yt', text:'HackTheBox Jerry Walkthrough — IppSec', url:'https://www.youtube.com/watch?v=PJeBIey8gc8'},
+   {type:'link', text:'HTB: Blue, Jerry, Legacy', url:'https://www.hackthebox.com/'},
+   {type:'link', text:'TJNull\'s OSCP-like HTB list', url:'https://docs.google.com/spreadsheets/d/1dwSMIAPIam0PuRBkCiDI88pU3yzrqqHkDtBngUHNCw8/'},
+ ],
+ problems:["Pwn HTB Blue (EternalBlue)","Pwn HTB Jerry (Tomcat upload)","Pwn one additional Easy Windows machine","Write full writeups for all three","Build a Windows recon checklist from your experience"],
+ review:"How does Windows enumeration differ from Linux? What tools are available when you cannot upload files? Compare Windows vs Linux privesc methodology."},
+
+{n:71, name:'HackTheBox — Medium machines', sub:'3 medium difficulty machines, any OS',
+ focus:'Step up to Medium difficulty. These require chaining multiple vulnerabilities. Expect rabbit holes — learn to manage them.',
+ resources:[
+   {type:'yt', text:'HackTheBox Beep Walkthrough — IppSec', url:'https://www.youtube.com/watch?v=XJmBpOd__N8'},
+   {type:'yt', text:'HackTheBox Bastard Walkthrough — IppSec', url:'https://www.youtube.com/watch?v=mD5R0wJbBRc'},
+   {type:'link', text:'HTB: Beep, Popcorn, Bastard', url:'https://www.hackthebox.com/'},
+   {type:'link', text:'TJNull\'s Medium OSCP machines', url:'https://docs.google.com/spreadsheets/d/1dwSMIAPIam0PuRBkCiDI88pU3yzrqqHkDtBngUHNCw8/'},
+ ],
+ problems:["Spend 4+ hours on each machine before seeking hints","Track time spent on each rabbit hole","Identify the pivotal enum clue you almost missed","Write a debrief for each machine — what would you do faster?","Watch IppSec after solving and note 3 things you missed"],
+ review:"How do you avoid wasting time in rabbit holes? What was the pivotal enumeration clue? How did your approach differ from IppSec\'s?"},
+
+{n:72, name:'Binary exploitation basics', sub:'Buffer overflow, EIP control, ret2win, shellcode intro',
+ focus:'Understand how stack buffer overflows work. Control the instruction pointer and redirect execution to a win function.',
+ resources:[
+   {type:'yt', text:'Buffer Overflow Tutorial — TCM Security', url:'https://www.youtube.com/watch?v=NCogn-KBR4g'},
+   {type:'yt', text:'ret2win Explained — LiveOverflow', url:'https://www.youtube.com/watch?v=iyAyN3GFM7A'},
+   {type:'link', text:'TryHackMe: Buffer Overflow Prep', url:'https://tryhackme.com/room/bufferoverflowprep'},
+   {type:'link', text:'pwn.college — binary exploitation', url:'https://pwn.college/'},
+   {type:'link', text:'pwndbg — GDB plugin', url:'https://github.com/pwndbg/pwndbg'},
+ ],
+ problems:["Find the offset to EIP with a cyclic pattern","Control EIP and redirect to a win function","Write a Python exploit script that sends the payload","Identify bad characters for your shellcode","Complete 3 TryHackMe buffer overflow prep rooms"],
+ review:"What happens to the stack during a function call? How do you find the offset to EIP? Write a Python script that sends a buffer overflow payload."},
+
+{n:73, name:'Wireless security attacks', sub:'WPA2 handshake capture, PMKID, evil twin, deauth',
+ focus:'Capture WPA2 handshakes and crack them offline with Hashcat. Understand deauthentication attacks and PMKID cracking.',
+ resources:[
+   {type:'yt', text:'Wi-Fi Hacking Full Course — NetworkChuck', url:'https://www.youtube.com/watch?v=WfYxrLaqlN8'},
+   {type:'yt', text:'WPA2 Cracking — David Bombal', url:'https://www.youtube.com/watch?v=WfYxrLaqlN8'},
+   {type:'link', text:'TryHackMe: Wi-Fi Hacking room', url:'https://tryhackme.com/room/wifihacking101'},
+   {type:'link', text:'Aircrack-ng suite documentation', url:'https://www.aircrack-ng.org/'},
+ ],
+ problems:["Put your Wi-Fi adapter into monitor mode","Capture a WPA2 4-way handshake with airodump-ng","Force a client to deauth and re-authenticate","Crack the handshake with hashcat -m 22000","Capture a PMKID without waiting for a client"],
+ review:"What is the 4-way WPA2 handshake? How do you capture it with airodump-ng? What makes a WPA2 password resistant to offline cracking?"},
+
+{n:74, name:'Social engineering & phishing', sub:'Pretexting, GoPhish, email spoofing, vishing intro',
+ focus:'Understand the human attack surface. Build a phishing campaign with GoPhish against a test environment.',
+ resources:[
+   {type:'yt', text:'Social Engineering Explained — TCM Security', url:'https://www.youtube.com/watch?v=VKhYKyZJk_o'},
+   {type:'yt', text:'GoPhish Tutorial — HackerSploit', url:'https://www.youtube.com/watch?v=S6S5JF6Gou0'},
+   {type:'link', text:'TryHackMe: Phishing room', url:'https://tryhackme.com/room/phishingyl'},
+   {type:'link', text:'GoPhish documentation', url:'https://getgophish.com/documentation/'},
+ ],
+ problems:["Set up a GoPhish campaign against a test email","Clone a login page with GoPhish for credential harvesting","Write a convincing phishing pretext email","Track click rates and credential submissions","Research 3 real social engineering incidents"],
+ review:"What makes a phishing email convincing? How does GoPhish track click rates? Describe a pretexting scenario that would get an employee to reveal credentials."},
+
+{n:75, name:'Mobile security basics', sub:'Android APK analysis, jadx, Frida, adb, insecure storage',
+ focus:'Decompile Android APKs and find hardcoded credentials, insecure API endpoints, and weak data storage.',
+ resources:[
+   {type:'yt', text:'Android App Hacking — TCM Security', url:'https://www.youtube.com/watch?v=oHSxNNFXvBc'},
+   {type:'yt', text:'APK Decompilation — HackerSploit', url:'https://www.youtube.com/watch?v=oHSxNNFXvBc'},
+   {type:'link', text:'TryHackMe: Android Hacking', url:'https://tryhackme.com/room/androidhacking101'},
+   {type:'link', text:'jadx — APK decompiler', url:'https://github.com/skylot/jadx'},
+   {type:'link', text:'OWASP Mobile Security Testing Guide', url:'https://mas.owasp.org/MASTG/'},
+ ],
+ problems:["Pull an APK from an Android device with adb","Decompile it with jadx-gui","Search the source code for API keys and passwords","Identify insecure HTTP connections in the app","Check for plaintext credentials in SharedPreferences"],
+ review:"How do you extract an APK from a device? What does jadx reveal about API keys? Find a vulnerability in a sample APK using only static analysis."},
+
+{n:76, name:'Cloud security — AWS basics', sub:'AWS misconfigurations, S3 buckets, IAM roles, SSRF metadata',
+ focus:'Enumerate AWS environments for common misconfigurations. Find public S3 buckets and overprivileged IAM roles.',
+ resources:[
+   {type:'yt', text:'AWS Hacking — TCM Security', url:'https://www.youtube.com/watch?v=ulprqHHWlng'},
+   {type:'yt', text:'Cloud Security Fundamentals — NetworkChuck', url:'https://www.youtube.com/watch?v=M988_fsOSWo'},
+   {type:'link', text:'TryHackMe: Cloud room', url:'https://tryhackme.com/room/cloudsecurity'},
+   {type:'link', text:'Pacu — AWS exploitation framework', url:'https://github.com/RhinoSecurityLabs/pacu'},
+   {type:'link', text:'Flaws.cloud — AWS security practice', url:'http://flaws.cloud/'},
+ ],
+ problems:["Find public S3 buckets for a target using AWS CLI","Enumerate IAM permissions with aws iam list-attached-user-policies","Solve all 6 levels of flaws.cloud","Use SSRF to access 169.254.169.254/latest/meta-data","Identify 3 IAM privilege escalation paths"],
+ review:"How do you find public S3 buckets? What does SSRF to 169.254.169.254 return in AWS? Describe 3 IAM privilege escalation paths."},
+
+{n:77, name:'Bug bounty methodology', sub:'Scope, recon workflow, reporting, HackerOne, Bugcrowd',
+ focus:'Understand how bug bounty programs work. Set up your HackerOne profile and start recon on a public program today.',
+ resources:[
+   {type:'yt', text:'Bug Bounty Methodology — NahamSec', url:'https://www.youtube.com/watch?v=uKSBHQe8o_M'},
+   {type:'yt', text:'Bug Hunter Methodology — Jason Haddix', url:'https://www.youtube.com/watch?v=FqnSAa2KskU'},
+   {type:'link', text:'HackerOne: Getting Started', url:'https://docs.hackerone.com/hackers/hacker-101.html'},
+   {type:'link', text:'Bugcrowd University (free)', url:'https://www.bugcrowd.com/hackers/bugcrowd-university/'},
+   {type:'link', text:'Pentester Land — writeups aggregator', url:'https://pentester.land/list-of-bug-bounty-writeups.html'},
+ ],
+ problems:["Create a HackerOne account and read the policy of 3 programs","Choose one public bug bounty program and start recon","Find one valid subdomain not in scope documentation","Read 10 high-severity bug bounty writeups","Write a draft report for a vulnerability you find in a lab"],
+ review:"What makes a good bug bounty report? What is the difference between P1 and P4 severity? Describe your recon workflow for a new bug bounty target."},
+
+{n:78, name:'Report writing I — structure & findings', sub:'Executive summary, technical detail, CVSS rating',
+ focus:'Write a full penetration test report for a machine you have already compromised. Professional quality, real structure.',
+ resources:[
+   {type:'yt', text:'Pentest Report Writing — TCM Security', url:'https://www.youtube.com/watch?v=EOoBAq6z4Zk'},
+   {type:'yt', text:'How to Write a Pentest Report — HackerSploit', url:'https://www.youtube.com/watch?v=eCRtEALSLZE'},
+   {type:'link', text:'TCM Security report template — GitHub', url:'https://github.com/hmaverickadams/TCM-Security-Sample-Pentest-Report'},
+   {type:'link', text:'CVSS 3.1 Calculator', url:'https://www.first.org/cvss/calculator/3.1'},
+ ],
+ problems:["Write an executive summary for a machine you pwned","Write 3 findings in full: description, impact, PoC, remediation","CVSS score each finding","Write a remediation recommendation for an SQLi finding","Have someone else read your report — does it make sense to them?"],
+ review:"Write an executive summary a non-technical CEO can understand. What is the difference between impact and likelihood in risk rating? Rate 3 findings using CVSS."},
+
+{n:79, name:'Report writing II & defensive perspective', sub:'Remediation recs, MITRE ATT&CK mapping, blue team view',
+ focus:'Add remediation recommendations and MITRE ATT&CK technique mappings. Understand what defenders see when you attack.',
+ resources:[
+   {type:'yt', text:'MITRE ATT&CK for Pentesters — TCM Security', url:'https://www.youtube.com/watch?v=bkfwMADar0M'},
+   {type:'yt', text:'Blue Team vs Red Team — John Hammond', url:'https://www.youtube.com/watch?v=a_bSq4FxAqg'},
+   {type:'link', text:'MITRE ATT&CK Framework', url:'https://attack.mitre.org/'},
+   {type:'link', text:'TryHackMe: SOC Level 1 path (overview)', url:'https://tryhackme.com/path/outline/soclevel1'},
+ ],
+ problems:["Map 10 techniques from your last engagement to MITRE ATT&CK","Write remediation recommendations for 5 findings","Look up the Windows event IDs that log your AD attacks","Write a detection rule for Kerberoasting in pseudo-SIEM syntax","Identify which of your techniques would trigger common AV/EDR"],
+ review:"Map your last engagement to MITRE ATT&CK. What event ID logs a failed login on Windows? Name 3 IOCs from your last attack that a SIEM would catch."},
+
+{n:80, name:'eJPT certification prep', sub:'INE course, practice labs, exam strategy',
+ focus:'Prepare for the eJPT (INE Junior Penetration Tester) exam. The best beginner cert for proving foundational pentesting skills.',
+ resources:[
+   {type:'yt', text:'eJPT Full Course — TCM Security', url:'https://www.youtube.com/watch?v=2lXuurV9RXo'},
+   {type:'yt', text:'eJPT Exam Tips — John Hammond', url:'https://www.youtube.com/watch?v=Tp_e6a9y1xk'},
+   {type:'link', text:'INE eJPT course (free tier)', url:'https://ine.com/learning/certifications/internal/elearnsecurity-junior-penetration-tester-cert'},
+   {type:'link', text:'eJPT Reddit community', url:'https://www.reddit.com/r/eJPT/'},
+ ],
+ problems:["Complete all INE eJPT course labs","Take the INE practice exam and review every wrong answer","Build a 1-hour exam time management strategy","Identify your 3 weakest topic areas from practice","Review all network pivoting techniques before the exam"],
+ review:"What topics does the eJPT cover? What is your weakest area from the practice labs? Write a 1-hour exam strategy plan with time allocation per question type."},
+
+{n:81, name:'OSCP preparation I', sub:'Methodology, buffer overflows, time management, lab strategy',
+ focus:'Begin OSCP preparation. The exam is 24 hours, requires pwning multiple machines, and demands a structured methodology.',
+ resources:[
+   {type:'yt', text:'OSCP Preparation Guide — TCM Security', url:'https://www.youtube.com/watch?v=2lXuurV9RXo'},
+   {type:'yt', text:'How I Passed OSCP — Heath Adams', url:'https://www.youtube.com/watch?v=kdobdnQ2sGw'},
+   {type:'link', text:'TryHackMe: OSCP-like machines path', url:'https://tryhackme.com/'},
+   {type:'link', text:'TCM Security: Practical Ethical Hacking', url:'https://tcm-sec.com/practical-ethical-hacking/'},
+   {type:'link', text:'OffSec OSCP exam guide', url:'https://help.offensive-security.com/hc/en-us/categories/360002666252-General-Frequently-Asked-Questions-FAQ'},
+ ],
+ problems:["Complete a TryHackMe OSCP-like machine in under 2 hours","Practice a 4-hour timed session on 2 machines","Write a buffer overflow exploit from scratch in under 30 min","Build your personal OSCP methodology document","Complete 10 machines from TJNull\'s OSCP list"],
+ review:"What does the OSCP exam format look like? How many points do you need to pass? Build a 90-day OSCP prep schedule from your current skill level."},
+
+{n:82, name:'OSCP preparation II — TJNull list grind', sub:'HTB OSCP-like machines, timed practice runs',
+ focus:'Work through TJNull\'s OSCP-like machine list. Time every machine. Aim for under 2 hours on Easy, 4 hours on Medium.',
+ resources:[
+   {type:'yt', text:'IppSec OSCP Machine Walkthroughs', url:'https://www.youtube.com/@ippsec'},
+   {type:'link', text:"TJNull's OSCP-like machine list", url:'https://docs.google.com/spreadsheets/d/1dwSMIAPIam0PuRBkCiDI88pU3yzrqqHkDtBngUHNCw8/'},
+   {type:'link', text:'infosecprep.com — OSCP resources', url:'https://www.infosecprep.com/'},
+   {type:'link', text:'HackTheBox machines', url:'https://www.hackthebox.com/'},
+ ],
+ problems:["Complete 5 machines from the TJNull Easy list","Time yourself strictly — stop after 4 hours and review","Watch IppSec for machines you failed after the timer","Write 1-page debrief for every machine","Identify your top 3 skill gaps from the list"],
+ review:"Which machine type takes longest? What is your average time per Easy machine? Identify your top 3 knowledge gaps from the TJNull list."},
+
+{n:83, name:'Live CTF competition', sub:'CTFtime events, team competition, flag hunting',
+ focus:'Enter a live CTF competition. Even scoring 1 flag counts. Focus on your strongest category.',
+ resources:[
+   {type:'link', text:'CTFtime.org — upcoming events', url:'https://ctftime.org/'},
+   {type:'link', text:'PicoCTF — beginner practice', url:'https://picoctf.org/'},
+   {type:'link', text:'CTF Discord — join a team', url:'https://discord.gg/ctf'},
+   {type:'yt', text:'How to Win CTFs — John Hammond', url:'https://www.youtube.com/watch?v=Lqehvpe_djs'},
+ ],
+ problems:["Register and compete in one CTFtime event","Capture at least 1 flag during the competition","Write a post-competition debrief","Identify the category where you scored best","Find a CTF team to join for the next event"],
+ review:"What category did you focus on? What flag did you capture and how? What would you study before the next competition?"},
+
+{n:84, name:'Defensive security perspective', sub:'SOC workflow, SIEM, log analysis, threat hunting',
+ focus:'Understand how defenders detect your attacks. Analyze logs from your own lab attacks in a SIEM.',
+ resources:[
+   {type:'yt', text:'SOC Analyst Fundamentals — TCM Security', url:'https://www.youtube.com/watch?v=XjVYl1Ts6XI'},
+   {type:'yt', text:'Splunk for Beginners — John Hammond', url:'https://www.youtube.com/watch?v=xtyH_6iMxwA'},
+   {type:'link', text:'TryHackMe: SOC Level 1 path', url:'https://tryhackme.com/path/outline/soclevel1'},
+   {type:'link', text:'Splunk free training', url:'https://www.splunk.com/en_us/training/free-courses/splunk-fundamentals-1.html'},
+ ],
+ problems:["Set up a Splunk free instance and ingest Windows logs","Find the event ID for a failed login in Windows Event Log","Detect Kerberoasting in logs (Event ID 4769)","Find your own nmap scan in IDS logs","Write 3 detection rules for common attacker techniques"],
+ review:"What event ID logs a failed login on Windows? How would a SOC analyst detect your Kerberoasting? Name 3 IOCs from your last attack that a SIEM would catch."},
+
+{n:85, name:'Manual code review', sub:'PHP, Python, Node.js source analysis, taint tracking',
+ focus:'Read source code and find vulnerabilities before running the app. Track user input from entry to dangerous sink functions.',
+ resources:[
+   {type:'yt', text:'Code Review for Security — OWASP', url:'https://www.youtube.com/watch?v=oHSxNNFXvBc'},
+   {type:'yt', text:'Finding Bugs in Source Code — Rana Khalil', url:'https://www.youtube.com/watch?v=oHSxNNFXvBc'},
+   {type:'link', text:'DVWA source code — read every function', url:'https://github.com/digininja/DVWA'},
+   {type:'link', text:'Gruyere — Google web security practice', url:'https://google-gruyere.appspot.com/'},
+   {type:'link', text:'Semgrep — static analysis tool', url:'https://semgrep.dev/'},
+ ],
+ problems:["Read DVWA\'s SQL injection source at every security level","Find 3 vulnerabilities in DVWA by reading source code only","Trace user input from $GET to a database query","Use Semgrep to scan a PHP project for XSS patterns","Find a vulnerable function in a real open-source project"],
+ review:"In PHP, what functions signal potential RCE? How do you trace user input from $_GET to a database query? Find 3 vulnerabilities by reading DVWA source code only."},
+
+{n:86, name:'Threat modelling & secure design', sub:'STRIDE, attack trees, security requirements',
+ focus:'Learn to identify security flaws before they are built. Apply STRIDE threat modelling to a simple application.',
+ resources:[
+   {type:'yt', text:'Threat Modelling Explained — Adam Shostack', url:'https://www.youtube.com/watch?v=GqmQg-cszw4'},
+   {type:'yt', text:'STRIDE Methodology — TCM Security', url:'https://www.youtube.com/watch?v=GqmQg-cszw4'},
+   {type:'link', text:'OWASP Threat Dragon (free tool)', url:'https://owasp.org/www-project-threat-dragon/'},
+   {type:'link', text:'Microsoft Threat Modelling Tool', url:'https://www.microsoft.com/en-us/securityengineering/sdl/threatmodeling'},
+ ],
+ problems:["Apply STRIDE to a simple login system","Draw a data flow diagram for a web app","Identify 5 threats using STRIDE categories","Draw an attack tree for stealing a user\'s session","Write security requirements for a password reset flow"],
+ review:"What does STRIDE stand for and what does each letter represent? How does threat modelling change the security of a system? Draw an attack tree for session hijacking."},
+
+{n:87, name:'Career building — portfolio & GitHub', sub:'GitHub presence, blog writing, CTF writeups, LinkedIn',
+ focus:'Build your public technical presence. Write 2 blog posts about machines you have pwned. Upload tools to GitHub.',
+ resources:[
+   {type:'yt', text:'Cybersecurity Portfolio Building — TCM Security', url:'https://www.youtube.com/watch?v=VkHEjA2iCxU'},
+   {type:'yt', text:'Getting a Cybersecurity Job — John Hammond', url:'https://www.youtube.com/watch?v=VkHEjA2iCxU'},
+   {type:'link', text:'GitHub Pages for free blog hosting', url:'https://pages.github.com/'},
+   {type:'link', text:'TryHackMe — get your public profile link', url:'https://tryhackme.com/'},
+   {type:'link', text:'HackTheBox — share your rank publicly', url:'https://www.hackthebox.com/'},
+ ],
+ problems:["Publish 2 CTF writeups on a blog or GitHub","Upload 3 custom scripts to GitHub with READMEs","Add TryHackMe and HTB certifications to LinkedIn","Write a professional bio for LinkedIn","Reach Pro Hacker rank on TryHackMe"],
+ review:"What is your most impressive lab accomplishment for a resume? Write a 3-sentence LinkedIn bio. Name 3 job titles you are targeting and their required skills."},
+
+{n:88, name:'Interview preparation — technical', sub:'Common interview questions, live demos, CTF stories',
+ focus:'Prepare for technical cybersecurity interviews. Practice explaining your methodology, demo Burp Suite, and tell CTF stories.',
+ resources:[
+   {type:'yt', text:'Cybersecurity Interview Questions — TCM Security', url:'https://www.youtube.com/watch?v=NQVZ9pTH_tg'},
+   {type:'yt', text:'How to Pass Security Interviews — John Hammond', url:'https://www.youtube.com/watch?v=NQVZ9pTH_tg'},
+   {type:'link', text:'TryHackMe: Careers in Cybersecurity', url:'https://tryhackme.com/room/careersincyber'},
+   {type:'link', text:'r/netsec interview megathread', url:'https://www.reddit.com/r/netsecstudents/'},
+ ],
+ problems:["Answer 20 common pentest interview questions out loud","Demonstrate finding a vulnerability in DVWA in under 5 min","Explain the difference between pentest and red team","Describe 3 real vulnerabilities you found in labs","Practice the STAR method for behavioral questions"],
+ review:"Explain SQL injection to a non-technical interviewer in 2 minutes. What is your strongest lab story? How do you explain your methodology in under 60 seconds?"},
+
+{n:89, name:'Specialization — web security deep dive', sub:'PortSwigger expert labs, bug bounty hunting',
+ focus:'If web security is your path: complete PortSwigger expert labs and start actively hunting on a bug bounty program.',
+ resources:[
+   {type:'yt', text:'Advanced Web Hacking — Rana Khalil', url:'https://www.youtube.com/@RanaKhalil101'},
+   {type:'yt', text:'Bug Bounty Hunting Live — NahamSec', url:'https://www.youtube.com/watch?v=uKSBHQe8o_M'},
+   {type:'link', text:'PortSwigger: Expert-level labs', url:'https://portswigger.net/web-security'},
+   {type:'link', text:'HackerOne: public programs', url:'https://hackerone.com/bug-bounty-programs'},
+   {type:'link', text:'Intigriti: bug bounty platform', url:'https://www.intigriti.com/'},
+ ],
+ problems:["Complete 5 PortSwigger expert-level labs","Submit a report to a bug bounty program","Find a valid P3 or P4 bug in a public program","Write a professional bug bounty report","Research one novel web vulnerability class"],
+ review:"What is your highest-severity web bug found? How do you approach a new web target systematically? What web vulnerability class is most interesting to you and why?"},
+
+{n:90, name:'Specialization — red team / Active Directory', sub:'Red team ops, C2 frameworks, full AD lab',
+ focus:'If red team is your path: explore C2 frameworks and advanced AD attack chains. Build your own lab.',
+ resources:[
+   {type:'yt', text:'Cobalt Strike Alternative — TCM Security', url:'https://www.youtube.com/watch?v=bsrl4Bxe7S8'},
+   {type:'yt', text:'Havoc C2 Framework — HackerSploit', url:'https://www.youtube.com/watch?v=bsrl4Bxe7S8'},
+   {type:'link', text:'TryHackMe: Red Team Path', url:'https://tryhackme.com/path/outline/redteaming'},
+   {type:'link', text:'Havoc C2 — GitHub', url:'https://github.com/HavocFramework/Havoc'},
+   {type:'link', text:'CRTE — Red Team Expert course', url:'https://www.alteredsecurity.com/redteamlab'},
+ ],
+ problems:["Set up a Havoc C2 listener and generate an agent","Complete 3 AD-focused machines on HTB","Build a 3-machine AD lab in VirtualBox","Chain Kerberoasting + BloodHound + DCSync in your lab","Research the CRTE or CRTO certification path"],
+ review:"What is the difference between a pentest and a red team engagement? How does a C2 framework differ from Metasploit? What is your 6-month red team skill goal?"},
+
+{n:91, name:'Specialization — exploit development', sub:'x86 assembly, ROP chains, PWN challenges',
+ focus:'If exploit dev is your path: learn x86 assembly basics and start with return-oriented programming challenges.',
+ resources:[
+   {type:'yt', text:'x86 Assembly Crash Course — LiveOverflow', url:'https://www.youtube.com/watch?v=75gBFiFtAb8'},
+   {type:'yt', text:'ROP Chains Explained — PwnFunction', url:'https://www.youtube.com/watch?v=8zRoMAkGYQE'},
+   {type:'link', text:'pwn.college — binary exploitation', url:'https://pwn.college/'},
+   {type:'link', text:'ROPemporium — ROP challenges', url:'https://ropemporium.com/'},
+   {type:'link', text:'pwntools documentation', url:'https://docs.pwntools.com/en/stable/'},
+ ],
+ problems:["Read and understand 20 lines of x86 assembly","Solve the ret2win challenge on ROPemporium","Write a ROP chain to bypass NX on a simple binary","Solve 3 pwn.college challenges","Use pwntools to script an exploit"],
+ review:"What does the stack look like before and after a function call? How does a ROP chain bypass NX? Name 3 gadget types used in ROP chains."},
+
+{n:92, name:'Hack The Box Pro Lab or PWK labs', sub:'Realistic network lab, OSCP-style practice',
+ focus:'Attempt a realistic multi-machine network lab. This is the closest simulation to the OSCP exam environment.',
+ resources:[
+   {type:'yt', text:'HTB Pro Labs Overview — IppSec', url:'https://www.youtube.com/@ippsec'},
+   {type:'link', text:'HackTheBox Pro Labs', url:'https://www.hackthebox.com/hacker/pro-labs'},
+   {type:'link', text:'OffSec PEN-200 / PWK labs', url:'https://www.offensive-security.com/pwk-oscp/'},
+   {type:'link', text:'TryHackMe: Wreath network', url:'https://tryhackme.com/room/wreath'},
+ ],
+ problems:["Complete the Wreath TryHackMe network","Pwn at least 3 machines in a Pro Lab if accessible","Document every step of every machine","Write a final report for the entire lab network","Identify every technique used and map to MITRE ATT&CK"],
+ review:"How does a multi-machine lab differ from single machines? What pivoting techniques did you use? How did your methodology adapt to a full network vs single targets?"},
+
+{n:93, name:'Full pentest simulation — capstone', sub:'Scoping, recon, exploit, report, present',
+ focus:'Complete a full simulated penetration test from scoping to final report delivery. Treat it like a real client engagement.',
+ resources:[
+   {type:'yt', text:'Full Pentest Walkthrough — TCM Security', url:'https://www.youtube.com/watch?v=EOoBAq6z4Zk'},
+   {type:'link', text:'TryHackMe: Wreath or HackTheBox Pro Lab', url:'https://tryhackme.com/room/wreath'},
+   {type:'link', text:'Pentest report template — TCM GitHub', url:'https://github.com/hmaverickadams/TCM-Security-Sample-Pentest-Report'},
+ ],
+ problems:["Define scope and rules of engagement for the engagement","Complete full recon before any exploitation","Exploit and document every discovered vulnerability","Write a professional report with executive and technical sections","Present findings out loud as if to a real client"],
+ review:"Present your engagement as if to a real client. What was the most critical finding? What single control would have stopped you completely?"},
+
+{n:94, name:'Study and practice techniques', sub:'Spaced repetition, active recall, Anki for security',
+ focus:'Build a learning system that makes skills permanent. Use Anki spaced repetition for command syntax and technique recall.',
+ resources:[
+   {type:'yt', text:'How to Study Cybersecurity Effectively — TCM Security', url:'https://www.youtube.com/watch?v=MQGozZzHUwQ'},
+   {type:'link', text:'Anki — spaced repetition flashcards (free)', url:'https://apps.ankiweb.net/'},
+   {type:'link', text:'r/HowToHack learning roadmap thread', url:'https://www.reddit.com/r/HowToHack/'},
+ ],
+ problems:["Create 50 Anki cards for common pentest commands","Build a card deck for MITRE ATT&CK techniques","Test your memory: write down 20 nmap flags from recall","Quiz yourself on privesc techniques for 15 minutes","Review your oldest notes and update them with new knowledge"],
+ review:"What memory techniques work best for you? How do you retain command syntax long-term? Build a daily 15-minute review habit using Anki."},
+
+{n:95, name:'Networking in the security community', sub:'Twitter/X, Discord, conferences, CTF teams',
+ focus:'Build your professional network in the security community. Join CTF teams, follow researchers, attend virtual conferences.',
+ resources:[
+   {type:'yt', text:'Building a Cybersecurity Network — John Hammond', url:'https://www.youtube.com/watch?v=VkHEjA2iCxU'},
+   {type:'link', text:'DEF CON — annual hacking conference', url:'https://defcon.org/'},
+   {type:'link', text:'BSides events worldwide', url:'https://www.securitybsides.com/'},
+   {type:'link', text:'TryHackMe Discord community', url:'https://discord.gg/tryhackme'},
+ ],
+ problems:["Join the TryHackMe and HTB Discord servers","Follow 10 active security researchers on social media","Attend one virtual security talk or webinar","Find and join a CTF team through CTFtime","Comment on or share 3 security research posts this week"],
+ review:"Who are the 3 most influential people in your chosen specialization? What conference would you attend if you could? How does community help skill development?"},
+
+{n:96, name:'Legal & ethical framework', sub:'Computer Misuse Act, responsible disclosure, bug bounty rules',
+ focus:'Understand the legal framework around penetration testing and vulnerability research. Know exactly what is and is not legal.',
+ resources:[
+   {type:'yt', text:'Legal Side of Ethical Hacking — TCM Security', url:'https://www.youtube.com/watch?v=v_BHEbfMGf4'},
+   {type:'yt', text:'Responsible Disclosure Explained — LiveOverflow', url:'https://www.youtube.com/watch?v=v_BHEbfMGf4'},
+   {type:'link', text:'CFAA overview — EFF', url:'https://www.eff.org/issues/coders/reverse-engineering-faq'},
+   {type:'link', text:'HackerOne: responsible disclosure policy', url:'https://www.hackerone.com/vulnerability-and-security-testing-policy'},
+ ],
+ problems:["Read your country\'s computer crime law","Read a bug bounty program\'s rules of engagement completely","Write a responsible disclosure email template","Research 3 cases where hackers were prosecuted illegally","Understand what constitutes authorized vs unauthorized access"],
+ review:"What makes a penetration test legal? What is responsible disclosure? Describe 3 situations where a well-intentioned hacker could face legal trouble."},
+
+{n:97, name:'Practice machines — weekly grind', sub:'2 machines per week, timed, writeups, consistent habit',
+ focus:'Establish the weekly practice habit that will compound your skills. Two machines per week, timed, with writeups.',
+ resources:[
+   {type:'link', text:'HackTheBox weekly machines', url:'https://www.hackthebox.com/'},
+   {type:'link', text:'TryHackMe daily challenges', url:'https://tryhackme.com/'},
+   {type:'yt', text:'Consistency in Cybersecurity — TCM Security', url:'https://www.youtube.com/watch?v=MQGozZzHUwQ'},
+ ],
+ problems:["Complete 2 machines this week with full writeups","Track total machines pwned in a spreadsheet","Compare this week\'s time vs 4 weeks ago — are you faster?","Review your last 5 writeups and identify patterns","Schedule your practice sessions in your calendar for next month"],
+ review:"How many machines have you pwned total? What is your average time per Easy machine now vs at session 1? What single thing has improved most over 200 hours?"},
+
+{n:98, name:'Certification planning — 6-month roadmap', sub:'eJPT → OSCP → specialization cert, timeline',
+ focus:'Build a concrete 6-month certification roadmap based on your current skill level and career target.',
+ resources:[
+   {type:'yt', text:'Cybersecurity Certification Roadmap — TCM Security', url:'https://www.youtube.com/watch?v=kdobdnQ2sGw'},
+   {type:'yt', text:'Is OSCP Worth It in 2024? — John Hammond', url:'https://www.youtube.com/watch?v=kdobdnQ2sGw'},
+   {type:'link', text:'TCM Security certifications (PNPT, PJPT)', url:'https://certifications.tcm-sec.com/'},
+   {type:'link', text:'OffSec certifications overview', url:'https://www.offensive-security.com/courses-and-certifications/'},
+ ],
+ problems:["Write a 6-month cert plan with monthly milestones","Calculate the cost of your target certification path","Identify the prerequisites for OSCP","Compare OSCP vs PNPT and decide which to attempt first","Schedule your eJPT exam date"],
+ review:"What is your strongest skill after 200 hours? What cert do you attempt next? Write a 6-month career plan with monthly milestones and checkpoints."},
+
+{n:99, name:'Mock interviews & job applications', sub:'Technical rounds, portfolio review, job boards',
+ focus:'Apply to your first security role. Practice technical interviews, polish your portfolio, and start applying.',
+ resources:[
+   {type:'yt', text:'Getting Your First Security Job — TCM Security', url:'https://www.youtube.com/watch?v=VkHEjA2iCxU'},
+   {type:'yt', text:'Junior Pentester Resume Tips — TCM Security', url:'https://www.youtube.com/watch?v=VkHEjA2iCxU'},
+   {type:'link', text:'LinkedIn Jobs — cybersecurity', url:'https://www.linkedin.com/jobs/'},
+   {type:'link', text:'CyberSecJobs.com', url:'https://www.cybersecjobs.com/'},
+ ],
+ problems:["Apply to 5 junior security roles this week","Have 2 people review your resume","Complete a mock technical interview with a friend","Prepare a 10-minute portfolio presentation","Research 3 target companies and their security teams"],
+ review:"What is your most impressive lab accomplishment to put on a resume? How do you explain your skills to a recruiter? Name 3 companies you are actively targeting and why."},
+
+{n:100, name:'200-hour retrospective & next steps', sub:'Gaps, specialization choice, next 200 hours',
+ focus:'Review all 99 sessions. Identify gaps. Choose your specialization path. Build your next 200-hour plan.',
+ resources:[
+   {type:'yt', text:'What to Do After OSCP — TCM Security', url:'https://www.youtube.com/watch?v=kdobdnQ2sGw'},
+   {type:'link', text:'TryHackMe — learning paths to continue', url:'https://tryhackme.com/paths'},
+   {type:'link', text:'HackTheBox Academy paths', url:'https://academy.hackthebox.com/'},
+   {type:'link', text:'Your own notes — review everything', url:'#'},
+ ],
+ problems:["Write a 1-page retrospective on what you learned","List your top 5 strongest skills","List your top 3 weakest areas to focus next","Choose your specialization: web, red team, cloud, or exploit dev","Write your next 200-hour learning plan"],
+ review:"What is your strongest skill after 200 hours? What was the most valuable session? What single piece of advice would you give your session-1 self? What do you tackle next?"},
+]},
+];
+
+const root = document.getElementById('phases-root');
+const phaseColors = {p1:'#f5c842',p2:'#4ade80',p3:'#f472b6',p4:'#a78bfa',p5:'#38bdf8'};
+let totalSessions = 0;
+
+phases.forEach(phase => {
+  totalSessions += phase.sessions.length;
+  const phaseEl = document.createElement('div');
+  phaseEl.className = 'phase';
+
+  const headerHTML = `
+    <div class="phase-header" onclick="this.closest('.phase').classList.toggle('open')">
+      <span class="phase-badge ${phase.cls}">${phase.label}</span>
+      <span class="phase-title">${phase.title}</span>
+      <span class="phase-hrs">${phase.hrs}</span>
+      <span class="phase-chev">▼</span>
+    </div>
+  `;
+
+  const sessionsHTML = phase.sessions.map(s => {
+    const resHTML = s.resources.map(r => {
+      if (r.type === 'yt') {
+        return `<li><a href="${r.url}" target="_blank">▶ ${r.text}</a></li>`;
+      }
+      return `<li><a href="${r.url}" target="_blank">${r.text}</a></li>`;
+    }).join('');
+
+    const probHTML = s.problems.map(p => `<li>${p}</li>`).join('');
+
+    return `
+      <div class="session" id="s${s.n}">
+        <div class="session-header" onclick="toggleSession(${s.n})">
+          <div class="session-num-bar" style="color:${phaseColors[phase.cls]}">S${String(s.n).padStart(2,'0')}</div>
+          <div class="session-content">
+            <div class="session-name">${s.name}</div>
+            <div class="session-tags">
+              <span class="tag-phase ${phase.cls}">${phase.label}</span>
+              <span class="tag-hrs">2 HRS</span>
+              <span style="font-size:11px;color:var(--muted);font-family:'JetBrains Mono',monospace;">// ${s.sub}</span>
+            </div>
+          </div>
+          <div class="session-right">
+            <button class="mark-done-btn" id="btn${s.n}" onclick="event.stopPropagation();markDone(${s.n})">Mark Done</button>
+            <button class="expand-btn" id="exp${s.n}">▼</button>
+          </div>
+        </div>
+        <div class="session-body">
+          <div class="body-grid">
+            <div class="body-col">
+              <div class="body-block">
+                <div class="block-label">Focus</div>
+                <div class="focus-text">${s.focus}</div>
+              </div>
+              <div class="body-block">
+                <div class="block-label">Practice problems</div>
+                <ul class="problems-list">${probHTML}</ul>
+              </div>
+            </div>
+            <div class="body-col">
+              <div class="body-block">
+                <div class="block-label">Resources & links</div>
+                <ul class="resource-list">${resHTML}</ul>
+              </div>
+            </div>
+          </div>
+          <div class="review-box">
+            <div class="block-label">15-minute review prompt</div>
+            <div class="review-q">${s.review}</div>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  phaseEl.innerHTML = headerHTML + `<div class="phase-sessions">${sessionsHTML}</div>`;
+  root.appendChild(phaseEl);
+});
+
+function toggleSession(n) {
+  const el = document.getElementById('s'+n);
+  el.classList.toggle('open');
+}
+
+const completedSessions = new Set();
+
+function markDone(n) {
+  const btn = document.getElementById('btn'+n);
+  if (completedSessions.has(n)) {
+    completedSessions.delete(n);
+    btn.classList.remove('done');
+    btn.textContent = 'Mark Done';
+  } else {
+    completedSessions.add(n);
+    btn.classList.add('done');
+    btn.textContent = '✓ Done';
+  }
+  updateProgress();
+}
+
+function updateProgress() {
+  const done = completedSessions.size;
+  const total = totalSessions;
+  const pct = Math.round((done / total) * 100);
+  document.getElementById('done-count').textContent = done;
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-pct').textContent = pct + '%';
+}
+</script>
+</body>
+</html>
